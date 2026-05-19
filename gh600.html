@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GH-600 Study Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#07070f; --card:#0e0e1c; --border:#1a1a35;
+      --cyan:#00d4ff; --purple:#8b5cf6; --green:#10b981;
+      --orange:#f59e0b; --red:#ef4444; --pink:#ec4899;
+      --text:#e2e8f0; --muted:#64748b; --dim:#94a3b8;
+      --d1:#10b981; --d2:#00d4ff; --d3:#f59e0b; --d4:#ef4444; --d5:#8b5cf6; --d6:#ec4899;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 10% 10%,rgba(139,92,246,.06) 0%,transparent 50%),radial-gradient(ellipse at 90% 90%,rgba(0,212,255,.05) 0%,transparent 50%);pointer-events:none;z-index:0}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+    /* ── TOP NAV ── */
+    .topbar{position:sticky;top:0;z-index:100;background:rgba(7,7,15,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .back-btn{display:flex;align-items:center;gap:6px;color:var(--dim);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s;white-space:nowrap}
+    .back-btn:hover{color:var(--cyan)}
+    .topbar-title{font-size:14px;font-weight:800;background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .domain-nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+    .dnav-btn{padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid;cursor:pointer;transition:all .2s;text-decoration:none;letter-spacing:.3px}
+
+    /* ── HERO ── */
+    .hero{text-align:center;padding:72px 24px 56px}
+    .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;background:linear-gradient(135deg,#fff 0%,var(--purple) 50%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:14px}
+    .hero p{color:var(--dim);font-size:1rem;max-width:560px;margin:0 auto 36px}
+    .stats-bar{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+    .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 20px;text-align:center}
+    .stat-val{font-size:1.4rem;font-weight:800;color:var(--cyan)}
+    .stat-label{font-size:11px;color:var(--muted);margin-top:2px}
+
+    /* ── DOMAIN SECTION ── */
+    .domain{padding:64px 0 48px;border-top:1px solid var(--border)}
+    .domain:first-of-type{border-top:none}
+    .domain-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:32px}
+    .domain-badge{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0;border:2px solid}
+    .domain-meta{flex:1}
+    .domain-num{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+    .domain-title{font-size:1.5rem;font-weight:800;color:var(--text);margin-bottom:4px}
+    .domain-weight{font-size:12px;color:var(--muted);font-weight:600}
+
+    /* plain english */
+    .plain-box{background:var(--card);border:1px solid var(--border);border-left:3px solid;border-radius:12px;padding:20px 24px;margin-bottom:24px}
+    .plain-box .pb-label{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px}
+    .plain-box p{font-size:14.5px;color:var(--dim);line-height:1.7}
+
+    /* analogy */
+    .analogy{background:rgba(139,92,246,.07);border:1px solid rgba(139,92,246,.2);border-radius:10px;padding:14px 18px;margin-bottom:28px;font-size:13px;color:#c4b5fd;display:flex;gap:10px;align-items:flex-start}
+    .analogy span{font-size:18px;flex-shrink:0;margin-top:1px}
+
+    /* concept cards */
+    .concepts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:32px}
+    .concept-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s}
+    .concept-card:hover{border-color:rgba(255,255,255,.12)}
+    .cc-icon{font-size:20px;margin-bottom:8px}
+    .cc-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+    .cc-desc{font-size:12px;color:var(--dim);line-height:1.55}
+
+    /* code section */
+    .code-section{margin-bottom:32px}
+    .code-tabs{display:flex;gap:4px;margin-bottom:0;flex-wrap:wrap}
+    .ctab{padding:7px 14px;border-radius:8px 8px 0 0;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);border-bottom:none;color:var(--muted);background:rgba(255,255,255,.02);transition:all .2s;font-family:'Inter',sans-serif}
+    .ctab.active{color:var(--text);background:var(--card);border-color:rgba(255,255,255,.1)}
+    .code-panel{display:none;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:0 12px 12px 12px;overflow:hidden}
+    .code-panel.active{display:block}
+    .code-label{padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .code-exp{padding:12px 16px;font-size:12.5px;color:var(--dim);border-bottom:1px solid var(--border);line-height:1.6;background:rgba(255,255,255,.015)}
+    pre[class*="language-"]{margin:0!important;border-radius:0!important;font-size:12.5px!important;font-family:'JetBrains Mono',monospace!important;max-height:400px;overflow:auto}
+
+    /* exam tip */
+    .exam-tip{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);border-radius:12px;padding:16px 20px;margin-bottom:28px}
+    .et-label{font-size:10px;font-weight:800;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+    .exam-tip ul{padding-left:16px}
+    .exam-tip li{font-size:13px;color:#fcd34d;line-height:1.7;margin-bottom:2px}
+
+    /* checklist */
+    .checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:7px;margin-bottom:16px}
+    .chk{display:flex;align-items:center;gap:9px;padding:8px 12px;background:rgba(255,255,255,.025);border-radius:8px;cursor:pointer;transition:background .15s}
+    .chk:hover{background:rgba(255,255,255,.045)}
+    .chk input{display:none}
+    .chk-box{width:16px;height:16px;border:1.5px solid var(--muted);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:transparent;transition:all .2s}
+    .chk.done .chk-box{background:var(--green);border-color:var(--green);color:#fff}
+    .chk.done .chk-lbl{color:var(--muted);text-decoration:line-through}
+    .chk-lbl{font-size:12.5px;color:var(--dim)}
+
+    /* section label */
+    .slabel{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:1.1px;text-transform:uppercase;margin:24px 0 12px}
+
+    /* quick ref */
+    .qref{padding:48px 0 80px}
+    .term-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+    .term-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+    .term-name{font-size:12.5px;font-weight:700;color:var(--cyan);margin-bottom:4px}
+    .term-def{font-size:12px;color:var(--dim);line-height:1.55}
+
+    /* section title */
+    .sec-title{font-size:1.5rem;font-weight:800;margin-bottom:28px}
+    .sec-title em{font-style:normal;color:var(--cyan)}
+
+    footer{border-top:1px solid var(--border);text-align:center;padding:32px;font-size:12px;color:var(--muted)}
+    footer a{color:var(--cyan);text-decoration:none}
+
+    @media(max-width:600px){
+      .domain-header{flex-direction:column}
+      .domain-nav{margin-left:0}
+      .stats-bar{gap:8px}
+      .concepts-grid{grid-template-columns:1fr 1fr}
+      .checklist{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="topbar">
+  <a class="back-btn" href="index.html">← Roadmap</a>
+  <div class="topbar-title">GH-600 Study Hub</div>
+  <nav class="domain-nav">
+    <a class="dnav-btn" href="#d1" style="color:var(--d1);border-color:rgba(16,185,129,.35)">D1</a>
+    <a class="dnav-btn" href="#d2" style="color:var(--d2);border-color:rgba(0,212,255,.35)">D2</a>
+    <a class="dnav-btn" href="#d3" style="color:var(--d3);border-color:rgba(245,158,11,.35)">D3</a>
+    <a class="dnav-btn" href="#d4" style="color:var(--d4);border-color:rgba(239,68,68,.35)">D4</a>
+    <a class="dnav-btn" href="#d5" style="color:var(--d5);border-color:rgba(139,92,246,.35)">D5</a>
+    <a class="dnav-btn" href="#d6" style="color:var(--d6);border-color:rgba(236,72,153,.35)">D6</a>
+    <a class="dnav-btn" href="#qref" style="color:var(--dim);border-color:var(--border)">Ref</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<div class="hero wrap">
+  <h1>GH-600 Complete Study Hub</h1>
+  <p>Every domain explained in plain English, with real code examples, exam tips, and checklists. GitHub Certified: Agentic AI Developer.</p>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-val">700</div><div class="stat-label">Pass Score / 1000</div></div>
+    <div class="stat"><div class="stat-val">120</div><div class="stat-label">Minutes</div></div>
+    <div class="stat"><div class="stat-val">6</div><div class="stat-label">Domains</div></div>
+    <div class="stat"><div class="stat-val">Beta</div><div class="stat-label">Results ~8 weeks</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- ══════════════════════════════════════
+     DOMAIN 1
+══════════════════════════════════════ -->
+<section class="domain" id="d1">
+  <div class="domain-header">
+    <div class="domain-badge" style="background:rgba(16,185,129,.12);border-color:var(--d1);color:var(--d1)">D1</div>
+    <div class="domain-meta">
+      <div class="domain-num" style="color:var(--d1)">Domain 1 · 15–20%</div>
+      <div class="domain-title">Prepare Agent Architecture &amp; SDLC Processes</div>
+      <div class="domain-weight">Design WHERE agents fit, WHAT they do, and HOW humans stay in control</div>
+    </div>
+  </div>
+
+  <div class="plain-box" style="border-left-color:var(--d1)">
+    <div class="pb-label" style="color:var(--d1)">In Plain English</div>
+    <p>Before you let an AI agent do real work in your codebase, you need a blueprint. Which steps in your dev workflow should the agent handle? What does "done correctly" look like? How do you stop the agent from acting before anyone has reviewed its plan? This domain is about answering those questions before writing a single line of agent config.</p>
+  </div>
+
+  <div class="analogy"><span>💡</span><div><strong>Analogy:</strong> Think of an agent like a new junior developer. You wouldn't give them production access on day one. You'd define their tasks, review their plan, check their work before merging — and gradually give them more autonomy as they prove reliable.</div></div>
+
+  <div class="slabel">Key Concepts</div>
+  <div class="concepts-grid">
+    <div class="concept-card">
+      <div class="cc-icon">🗺️</div>
+      <div class="cc-title">Agent Steps in SDLC</div>
+      <div class="cc-desc">Identify which dev lifecycle steps the agent owns: code generation, PR creation, test running, review comments, issue triage.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🚫</div>
+      <div class="cc-title">Anti-patterns</div>
+      <div class="cc-desc">Too-broad scope, no success criteria, jumping to action without a plan, no human review gate, no artifact output. These are exam red flags.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🎯</div>
+      <div class="cc-title">Success Criteria</div>
+      <div class="cc-desc">Always define what "done correctly" means before deploying. E.g. "all tests pass, no new lint errors, PR description explains the change."</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">📋</div>
+      <div class="cc-title">Plan Before Act</div>
+      <div class="cc-desc">Agents must output a structured plan FIRST. The plan gets validated. Only then does execution happen. Never plan + act in one shot.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">👁️</div>
+      <div class="cc-title">Observability</div>
+      <div class="cc-desc">Agents must produce inspectable artifacts inside standard GitHub tooling — PR descriptions, comments, workflow logs, uploaded files.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🎛️</div>
+      <div class="cc-title">Autonomy Degree</div>
+      <div class="cc-desc">Autonomy is a dial, not a switch. Define how much freedom an agent has per task type. Low-risk tasks = full auto. High-risk = human gate.</div>
+    </div>
+  </div>
+
+  <div class="slabel">Code Examples</div>
+  <div class="code-section">
+    <div class="code-tabs">
+      <button class="ctab active" onclick="switchTab('d1',0)">Custom Instructions</button>
+      <button class="ctab" onclick="switchTab('d1',1)">Agent Workflow</button>
+      <button class="ctab" onclick="switchTab('d1',2)">Plan Structure</button>
+    </div>
+
+    <div class="code-panel active" data-domain="d1" data-idx="0">
+      <div class="code-label" style="color:var(--d1)"><span>.github/copilot-instructions.md</span><span>Markdown</span></div>
+      <div class="code-exp">Custom instructions tell GitHub Copilot agents HOW to behave in your repo. This file is automatically picked up by Copilot. Define the agent's role, scope, and constraints here.</div>
+      <pre><code class="language-markdown"># Copilot Agent Instructions
+
+## Role
+You are a code review assistant for this repository.
+Only suggest changes within the scope of the current PR.
+
+## Behavior Rules
+- Always output a structured plan BEFORE making any changes
+- Never modify files outside the PR's changed file list
+- Always write a clear PR description explaining WHY not just WHAT
+- Run tests mentally before suggesting a fix — do not suggest untested code
+
+## Success Criteria
+A task is complete when:
+- All existing tests still pass
+- No new lint errors introduced
+- PR description includes: problem, solution, and test plan
+
+## Out of Scope
+- Do NOT modify CI/CD pipeline files
+- Do NOT change package versions
+- Do NOT access secrets or environment variables directly
+
+## Output Format
+Always produce:
+1. A numbered plan (before acting)
+2. The code changes
+3. A summary comment on the PR
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d1" data-idx="1">
+      <div class="code-label" style="color:var(--d1)"><span>.github/workflows/agent.yml</span><span>YAML</span></div>
+      <div class="code-exp">A GitHub Actions workflow that triggers an agent on pull requests. Notice the two-job pattern: plan first (output reviewed), then execute. This is the "Plan-then-Act" pattern the exam tests.</div>
+      <pre><code class="language-yaml">name: Copilot Agent — Plan then Act
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+  workflow_dispatch:
+    inputs:
+      run_mode:
+        description: 'plan-only | full'
+        default: 'plan-only'
+
+jobs:
+  # ── STEP 1: Agent creates a plan only ──
+  agent-plan:
+    runs-on: ubuntu-latest
+    outputs:
+      plan_id: ${{ steps.plan.outputs.plan_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}   # scoped to PR branch
+
+      - name: Generate agent plan
+        id: plan
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Agent reads the PR diff and outputs a plan
+          echo "Generating plan for PR #${{ github.event.pull_request.number }}"
+          # Plan gets saved as an artifact for human review
+          echo '{"steps":["Read changed files","Identify issues","Propose fixes"],"risk":"low"}' > plan.json
+          echo "plan_id=plan-${{ github.run_id }}" >> $GITHUB_OUTPUT
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-plan-${{ github.run_id }}
+          path: plan.json
+
+      # Post plan as PR comment for human review
+      - name: Comment plan on PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const plan = JSON.parse(fs.readFileSync('plan.json'));
+            github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `## 🤖 Agent Plan\n\`\`\`json\n${JSON.stringify(plan,null,2)}\n\`\`\`\n\n_Reply \`/approve-plan\` to execute._`
+            });
+
+  # ── STEP 2: Execute only after plan approved ──
+  agent-execute:
+    needs: agent-plan
+    runs-on: ubuntu-latest
+    # Only runs if triggered manually with full mode
+    if: github.event.inputs.run_mode == 'full'
+    environment: agent-execution   # requires human approval gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent-plan-${{ github.run_id }}
+      - name: Execute approved plan
+        run: |
+          echo "Executing plan: $(cat plan.json)"
+          # Agent actions happen here
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d1" data-idx="2">
+      <div class="code-label" style="color:var(--d1)"><span>agent-plan.json</span><span>JSON</span></div>
+      <div class="code-exp">A structured plan output from an agent. The exam expects you to know that plans must be explicit, reviewable, and include constraints and success criteria — not just a list of actions.</div>
+      <pre><code class="language-json">{
+  "plan": {
+    "goal": "Fix the authentication bug where tokens expire prematurely",
+    "agent_scope": "src/auth/",
+    "steps": [
+      {
+        "id": 1,
+        "action": "READ",
+        "target": "src/auth/token.js",
+        "reason": "Understand current token expiry logic"
+      },
+      {
+        "id": 2,
+        "action": "IDENTIFY",
+        "description": "Find where token TTL is set and why it may be wrong"
+      },
+      {
+        "id": 3,
+        "action": "PROPOSE",
+        "description": "Draft a fix — do not apply until step 4 is approved"
+      },
+      {
+        "id": 4,
+        "action": "WAIT_FOR_APPROVAL",
+        "description": "Human reviews proposed fix before any file is changed"
+      },
+      {
+        "id": 5,
+        "action": "WRITE",
+        "target": "src/auth/token.js",
+        "description": "Apply the approved fix"
+      },
+      {
+        "id": 6,
+        "action": "VERIFY",
+        "description": "Run auth test suite and confirm all pass"
+      }
+    ],
+    "constraints": [
+      "Do NOT modify database schema",
+      "Do NOT change API contracts",
+      "Maintain backward compatibility"
+    ],
+    "out_of_scope": ["src/payments/", "src/admin/", "migrations/"],
+    "success_criteria": {
+      "tests": "All auth tests pass",
+      "regression": "No other test suite breaks",
+      "review": "Human approves the final diff"
+    },
+    "risk_level": "medium",
+    "estimated_files_changed": 1
+  }
+}
+</code></pre>
+    </div>
+  </div>
+
+  <div class="exam-tip">
+    <div class="et-label">🎯 Exam Tips — Domain 1</div>
+    <ul>
+      <li><strong>Plan-then-Act</strong> is the answer whenever a question asks about agent safety or preventing mistakes</li>
+      <li>Agents must produce <strong>artifacts</strong> (PR descriptions, logs, JSON plans) — "no output" is always wrong</li>
+      <li><strong>Anti-patterns to memorize:</strong> no success criteria, too-broad scope, act without plan, no human gate</li>
+      <li>Custom instructions go in <code>.github/copilot-instructions.md</code> — this file is auto-read by Copilot</li>
+      <li>"Observability without slowing delivery" = structured artifacts in existing tooling (PRs, comments, logs)</li>
+    </ul>
+  </div>
+
+  <div class="slabel">Domain 1 Checklist</div>
+  <div class="checklist" id="cl-d1">
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand Plan-then-Act pattern</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know the 5 agent anti-patterns</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Can write copilot-instructions.md</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know how to define success criteria</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand agent autonomy as a spectrum</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Can set up a two-job plan+execute workflow</span></label>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     DOMAIN 2
+══════════════════════════════════════ -->
+<section class="domain" id="d2">
+  <div class="domain-header">
+    <div class="domain-badge" style="background:rgba(0,212,255,.12);border-color:var(--d2);color:var(--d2)">D2</div>
+    <div class="domain-meta">
+      <div class="domain-num" style="color:var(--d2)">Domain 2 · 20–25% ← HEAVIEST</div>
+      <div class="domain-title">Implement Tool Use &amp; Environment Interaction</div>
+      <div class="domain-weight">Tools are how agents interact with the world. MCP is the standard connector.</div>
+    </div>
+  </div>
+
+  <div class="plain-box" style="border-left-color:var(--d2)">
+    <div class="pb-label" style="color:var(--d2)">In Plain English</div>
+    <p>An agent alone can only think — it can't actually do anything until you give it tools. Tools let agents read files, call APIs, create branches, run tests. MCP (Model Context Protocol) is the open standard "plugin system" for connecting agents to tools. This domain is the heaviest (25%) because getting tools right — especially MCP — is what makes agents actually work in production.</p>
+  </div>
+
+  <div class="analogy"><span>🔌</span><div><strong>Analogy:</strong> MCP is like a USB port for AI agents. Just as USB lets you plug any device (keyboard, mouse, drive) into any computer, MCP lets you plug any tool (GitHub, databases, APIs, filesystems) into any AI agent. One standard, infinite tools.</div></div>
+
+  <div class="slabel">Key Concepts</div>
+  <div class="concepts-grid">
+    <div class="concept-card">
+      <div class="cc-icon">🧰</div>
+      <div class="cc-title">Tool Selection</div>
+      <div class="cc-desc">Give agents only tools they need — least privilege. More tools = more attack surface + more confusion. Define required tools before building.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🔌</div>
+      <div class="cc-title">MCP Servers</div>
+      <div class="cc-desc">An MCP server exposes tools to an agent via a standard protocol. Can run locally (npx), remotely (GitHub-hosted), or be custom-built.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🐙</div>
+      <div class="cc-title">GitHub Remote MCP</div>
+      <div class="cc-desc">GitHub hosts its own MCP server that gives agents access to GitHub APIs (issues, PRs, code search) via a secure remote endpoint.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">📋</div>
+      <div class="cc-title">MCP Allow Lists</div>
+      <div class="cc-desc">Control which MCP servers an agent can call. Allow lists prevent agents from connecting to untrusted or unreviewed tool providers.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🌿</div>
+      <div class="cc-title">Branch Scope</div>
+      <div class="cc-desc">Agents should be scoped to a specific branch. They create their own branch, work there, and open a PR — never directly touching main.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🔄</div>
+      <div class="cc-title">Error Handling</div>
+      <div class="cc-desc">Tools fail. Agents must handle errors with retries (backoff), rollback (undo changes), and escalation (notify human when stuck).</div>
+    </div>
+  </div>
+
+  <div class="slabel">Code Examples</div>
+  <div class="code-section">
+    <div class="code-tabs">
+      <button class="ctab active" onclick="switchTab('d2',0)">MCP Config</button>
+      <button class="ctab" onclick="switchTab('d2',1)">GitHub Remote MCP</button>
+      <button class="ctab" onclick="switchTab('d2',2)">Error Handling</button>
+      <button class="ctab" onclick="switchTab('d2',3)">Branch Scope</button>
+    </div>
+
+    <div class="code-panel active" data-domain="d2" data-idx="0">
+      <div class="code-label" style="color:var(--d2)"><span>.vscode/mcp.json (or copilot MCP config)</span><span>JSON</span></div>
+      <div class="code-exp">MCP server configuration. Each entry is a server that exposes tools to your agent. The "allowedTools" array is the allow list — only listed tools are callable. Never use "*" in production.</div>
+      <pre><code class="language-json">{
+  "mcpServers": {
+
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
+      },
+      "allowedTools": [
+        "get_file_contents",
+        "list_branches",
+        "create_branch",
+        "create_pull_request",
+        "search_code",
+        "get_issue"
+      ]
+    },
+
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem",
+               "/workspace/src"],
+      "allowedTools": [
+        "read_file",
+        "write_file",
+        "list_directory"
+      ]
+    },
+
+    "fetch": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch"],
+      "allowedTools": ["fetch"]
+    }
+
+  },
+
+  "mcpRegistries": {
+    "trusted": [
+      "https://registry.npmjs.org/@modelcontextprotocol/"
+    ]
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d2" data-idx="1">
+      <div class="code-label" style="color:var(--d2)"><span>GitHub Remote MCP Server Config</span><span>JSON</span></div>
+      <div class="code-exp">Configuring the official GitHub remote MCP server. This is the exam-specific config. GitHub hosts the MCP server — you just point to it with your token. No local process needed.</div>
+      <pre><code class="language-json">{
+  "mcpServers": {
+    "github-remote": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}",
+        "X-GitHub-Api-Version": "2022-11-28"
+      },
+      "allowedTools": [
+        "get_file_contents",
+        "create_or_update_file",
+        "list_branches",
+        "create_branch",
+        "push_files",
+        "create_pull_request",
+        "list_pull_requests",
+        "get_pull_request_diff",
+        "create_issue",
+        "add_issue_comment",
+        "search_code",
+        "search_issues"
+      ],
+      "permissions": {
+        "contents": "write",
+        "pull-requests": "write",
+        "issues": "write"
+      }
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d2" data-idx="2">
+      <div class="code-label" style="color:var(--d2)"><span>.github/workflows/agent-safe.yml</span><span>YAML</span></div>
+      <div class="code-exp">Safe execution: error handling + retry with backoff + rollback + escalation. This is the pattern the exam tests — agents must handle failure gracefully, not just crash.</div>
+      <pre><code class="language-yaml">name: Agent with Safe Execution
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'Task for the agent'
+        required: true
+
+jobs:
+  safe-agent:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Save current state for rollback
+      - name: Create rollback snapshot
+        run: |
+          git stash
+          echo "ROLLBACK_SHA=$(git rev-parse HEAD)" >> $GITHUB_ENV
+
+      # Run agent with retry logic
+      - name: Run agent (with retry)
+        id: agent
+        continue-on-error: true
+        uses: nick-invision/retry@v2
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          retry_wait_seconds: 30
+          command: |
+            echo "Running agent task: ${{ inputs.task }}"
+            # Agent execution here
+            # exit 1  ← uncomment to test retry
+
+      # If agent succeeded — upload artifact for traceability
+      - name: Upload agent output
+        if: steps.agent.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-output-${{ github.run_id }}
+          path: agent-output/
+
+      # If agent failed after retries — ROLLBACK
+      - name: Rollback on failure
+        if: steps.agent.outcome == 'failure'
+        run: |
+          echo "Agent failed — rolling back to ${{ env.ROLLBACK_SHA }}"
+          git reset --hard ${{ env.ROLLBACK_SHA }}
+          git clean -fd
+
+      # Escalate to human via GitHub Issue
+      - name: Escalate failure to human
+        if: steps.agent.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '🚨 Agent escalation: task failed after 3 retries',
+              body: `**Task:** ${{ inputs.task }}\n**Run:** ${context.runId}\n**Status:** Failed after 3 attempts. Human intervention required.\n\n[View Logs](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`,
+              labels: ['agent-escalation', 'needs-human']
+            });
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d2" data-idx="3">
+      <div class="code-label" style="color:var(--d2)"><span>Branch-scoped agent workflow</span><span>YAML</span></div>
+      <div class="code-exp">Agents should never work directly on main. They create a feature branch, do their work there, then open a PR. This is the correct "branch-based scope" pattern.</div>
+      <pre><code class="language-yaml">name: Branch-Scoped Agent
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  scoped-agent:
+    # Only run when issue gets 'agent-task' label
+    if: github.event.label.name == 'agent-task'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # start from main
+
+      # Create isolated branch for this task
+      - name: Create agent branch
+        run: |
+          BRANCH="agent/issue-${{ github.event.issue.number }}"
+          git checkout -b $BRANCH
+          git push origin $BRANCH
+          echo "AGENT_BRANCH=$BRANCH" >> $GITHUB_ENV
+
+      # Agent works ONLY on its own branch
+      - name: Run agent on isolated branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Agent scoped to: ${{ env.AGENT_BRANCH }}"
+          # All file changes happen here, on the agent branch only
+          echo "# Agent output" >> AGENT_LOG.md
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "agent: working on issue #${{ github.event.issue.number }}"
+          git push origin ${{ env.AGENT_BRANCH }}
+
+      # Open PR for human review — never auto-merge
+      - name: Open PR for review
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.pulls.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `agent: resolve issue #${{ github.event.issue.number }}`,
+              head: process.env.AGENT_BRANCH,
+              base: 'main',
+              body: `Closes #${{ github.event.issue.number }}\n\n## Agent Summary\nThis PR was created by an automated agent. Please review all changes before merging.`,
+              draft: false
+            });
+        env:
+          AGENT_BRANCH: ${{ env.AGENT_BRANCH }}
+</code></pre>
+    </div>
+  </div>
+
+  <div class="exam-tip">
+    <div class="et-label">🎯 Exam Tips — Domain 2</div>
+    <ul>
+      <li><strong>MCP = Model Context Protocol</strong> — the open standard tool connector. GitHub has its own remote MCP server.</li>
+      <li>MCP <strong>allow lists</strong> = which tools the agent CAN call. Always limit to minimum needed.</li>
+      <li><strong>Least privilege</strong> applies to tools too — don't give write access if read is enough</li>
+      <li>Correct error pattern: <strong>try → retry with backoff → rollback → escalate</strong></li>
+      <li>Agents should always work on a <strong>dedicated branch</strong>, never directly on main</li>
+      <li><strong>Traceability</strong> = every agent action logged + artifact uploaded. Silence = anti-pattern.</li>
+    </ul>
+  </div>
+
+  <div class="slabel">Domain 2 Checklist</div>
+  <div class="checklist" id="cl-d2">
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know what MCP is and why it exists</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Can write an MCP server config JSON</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know GitHub remote MCP server URL</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand MCP allow lists</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Can implement retry + rollback + escalate</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know branch-scoped agent pattern</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand least-privilege for tools</span></label>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     DOMAIN 3
+══════════════════════════════════════ -->
+<section class="domain" id="d3">
+  <div class="domain-header">
+    <div class="domain-badge" style="background:rgba(245,158,11,.12);border-color:var(--d3);color:var(--d3)">D3</div>
+    <div class="domain-meta">
+      <div class="domain-num" style="color:var(--d3)">Domain 3 · 10–15%</div>
+      <div class="domain-title">Manage Memory, State &amp; Execution</div>
+      <div class="domain-weight">Agents are stateless by default — you must design how they remember and resume</div>
+    </div>
+  </div>
+
+  <div class="plain-box" style="border-left-color:var(--d3)">
+    <div class="pb-label" style="color:var(--d3)">In Plain English</div>
+    <p>When a GitHub Actions workflow finishes, everything in memory is gone. If an agent runs across multiple steps, sessions, or workflows it needs a way to save its progress, pick up where it left off, and avoid doing the same work twice. It also needs to stay on track — long-running agents tend to "drift" away from the original goal.</p>
+  </div>
+
+  <div class="analogy"><span>🧠</span><div><strong>Memory types analogy:</strong> Short-term = RAM (gone when powered off) · Long-term = hard drive (survives restarts) · External = cloud/internet (queried on demand). An agent's session context is RAM. An artifact file is the hard drive. A GitHub issue is the cloud.</div></div>
+
+  <div class="slabel">Key Concepts</div>
+  <div class="concepts-grid">
+    <div class="concept-card">
+      <div class="cc-icon">⚡</div>
+      <div class="cc-title">Short-term Memory</div>
+      <div class="cc-desc">The agent's current context window — the PR diff, current file, recent tool outputs. Lost when the session ends. Use for immediate task context only.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">💾</div>
+      <div class="cc-title">Long-term Memory</div>
+      <div class="cc-desc">Persisted across sessions — files in the repo, GitHub Actions artifacts, vector databases. The agent writes to these and reads them in future sessions.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🌐</div>
+      <div class="cc-title">External Memory</div>
+      <div class="cc-desc">Data outside the agent — GitHub issues, wikis, Notion, databases. Agent queries these on demand. Keeps context fresh without loading everything upfront.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🌊</div>
+      <div class="cc-title">Context Drift</div>
+      <div class="cc-desc">When an agent strays from its original goal during a long run. Detect by comparing current plan vs original plan. Correct by injecting original goal back into context.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">📦</div>
+      <div class="cc-title">Durable Artifacts</div>
+      <div class="cc-desc">Files, PR comments, GitHub issues used as persistent state. The agent writes progress here so it can resume without repeating completed steps.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🚰</div>
+      <div class="cc-title">Stale Context</div>
+      <div class="cc-desc">Agent reads outdated information — e.g., reads a cached file while the repo has changed. Always fetch fresh state at the start of each run.</div>
+    </div>
+  </div>
+
+  <div class="slabel">Code Examples</div>
+  <div class="code-section">
+    <div class="code-tabs">
+      <button class="ctab active" onclick="switchTab('d3',0)">Save State</button>
+      <button class="ctab" onclick="switchTab('d3',1)">Resume State</button>
+      <button class="ctab" onclick="switchTab('d3',2)">External Memory</button>
+    </div>
+
+    <div class="code-panel active" data-domain="d3" data-idx="0">
+      <div class="code-label" style="color:var(--d3)"><span>Saving agent state as artifact</span><span>YAML</span></div>
+      <div class="code-exp">The agent writes its progress to a JSON file and uploads it as a GitHub Actions artifact. Next run downloads it instead of starting from scratch. This is "durable state" — survives across workflow runs.</div>
+      <pre><code class="language-yaml">name: Stateful Agent
+
+on:
+  workflow_dispatch:
+    inputs:
+      resume:
+        description: 'Resume from previous run? (true/false)'
+        default: 'false'
+
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Try to download previous state if resuming
+      - name: Restore previous state
+        if: inputs.resume == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: agent-state
+          path: ./state/
+        continue-on-error: true   # OK if no previous state exists
+
+      # Read state or initialize fresh
+      - name: Load or initialize state
+        run: |
+          if [ -f state/agent-state.json ]; then
+            echo "Resuming from saved state"
+            cat state/agent-state.json
+            COMPLETED=$(cat state/agent-state.json | python3 -c "import sys,json; d=json.load(sys.stdin); print(','.join(d.get('completed_steps',[])))")
+            echo "COMPLETED_STEPS=$COMPLETED" >> $GITHUB_ENV
+          else
+            echo "Starting fresh"
+            mkdir -p state
+            echo '{"task":"refactor-auth","completed_steps":[],"decisions":{}}' > state/agent-state.json
+            echo "COMPLETED_STEPS=" >> $GITHUB_ENV
+          fi
+
+      # Agent does its work, updating state as it goes
+      - name: Step 1 — Read files
+        if: "!contains(env.COMPLETED_STEPS, 'read_files')"
+        run: |
+          echo "Reading source files..."
+          # ... agent reads files ...
+          # Update state: mark step done
+          python3 - <<'EOF'
+          import json
+          with open('state/agent-state.json','r') as f:
+              state = json.load(f)
+          state['completed_steps'].append('read_files')
+          state['decisions']['file_count'] = 12
+          with open('state/agent-state.json','w') as f:
+              json.dump(state, f, indent=2)
+          EOF
+
+      - name: Step 2 — Analyze patterns
+        if: "!contains(env.COMPLETED_STEPS, 'analyze')"
+        run: |
+          echo "Analyzing patterns..."
+          python3 - <<'EOF'
+          import json
+          with open('state/agent-state.json','r') as f:
+              state = json.load(f)
+          state['completed_steps'].append('analyze')
+          state['decisions']['pattern'] = 'needs_refactor'
+          with open('state/agent-state.json','w') as f:
+              json.dump(state, f, indent=2)
+          EOF
+
+      # Always save state at the end (even if interrupted)
+      - name: Persist state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-state
+          path: state/agent-state.json
+          retention-days: 7
+          overwrite: true
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d3" data-idx="1">
+      <div class="code-label" style="color:var(--d3)"><span>Detecting and correcting context drift</span><span>YAML + Python</span></div>
+      <div class="code-exp">Context drift happens when an agent's current direction diverges from its original goal. This pattern captures the original goal at start, then checks every N steps whether the agent is still aligned.</div>
+      <pre><code class="language-yaml">      # In your agent workflow steps:
+
+      - name: Capture original goal (do this FIRST, never change it)
+        run: |
+          cat > state/original-goal.json <<'EOF'
+          {
+            "goal": "Refactor auth module for readability",
+            "scope": ["src/auth/"],
+            "forbidden": ["src/payments/", "migrations/"],
+            "success": "All auth tests pass, reduced complexity"
+          }
+          EOF
+
+      # ... many agent steps later ...
+
+      - name: Drift detection check
+        run: |
+          python3 - <<'EOF'
+          import json
+
+          with open('state/original-goal.json') as f:
+              original = json.load(f)
+
+          with open('state/agent-state.json') as f:
+              current = json.load(f)
+
+          # Check if agent touched forbidden paths
+          touched = current.get('files_modified', [])
+          forbidden = original['forbidden']
+
+          drift_detected = any(
+              any(f.startswith(bad) for bad in forbidden)
+              for f in touched
+          )
+
+          if drift_detected:
+              print("⚠️  DRIFT DETECTED: Agent touched forbidden paths!")
+              print(f"Touched: {touched}")
+              print(f"Forbidden: {forbidden}")
+              # Write drift flag — workflow will stop and escalate
+              current['drift'] = True
+              current['drift_reason'] = f"Touched forbidden: {[f for f in touched if any(f.startswith(b) for b in forbidden)]}"
+              with open('state/agent-state.json','w') as f:
+                  json.dump(current, f, indent=2)
+              exit(1)
+          else:
+              print("✅ No drift — agent on track")
+          EOF
+
+      - name: Escalate drift to human
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '⚠️ Agent drift detected — human review needed',
+              body: 'Agent deviated from original goal scope. Run halted. Review state artifact.',
+              labels: ['agent-drift']
+            });
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d3" data-idx="2">
+      <div class="code-label" style="color:var(--d3)"><span>Using GitHub Issues as external memory</span><span>YAML</span></div>
+      <div class="code-exp">GitHub Issues act as external memory — the agent writes decisions and progress as comments, and reads them back in future sessions. No separate database needed.</div>
+      <pre><code class="language-yaml">      # Write to external memory (GitHub Issue comment)
+      - name: Record decision in external memory
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // Agent writes key decisions to a tracking issue
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: 42,  // dedicated "agent memory" issue
+              body: JSON.stringify({
+                timestamp: new Date().toISOString(),
+                run_id: context.runId,
+                decision: "Chose strategy B: extract helper functions",
+                rationale: "Strategy A would break API contracts",
+                completed: ["read_files", "analyze"],
+                next: "write_refactored_code"
+              }, null, 2)
+            });
+
+      # Read from external memory (load previous decisions)
+      - name: Read external memory
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const comments = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: 42,
+              per_page: 10
+            });
+
+            // Get the most recent agent memory entry
+            const memories = comments.data
+              .filter(c => c.body.includes('"decision"'))
+              .map(c => { try { return JSON.parse(c.body); } catch { return null; }})
+              .filter(Boolean)
+              .sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            if (memories.length > 0) {
+              const latest = memories[0];
+              console.log('Resuming from:', latest.completed);
+              console.log('Next step:', latest.next);
+              // Inject into env for subsequent steps
+              core.exportVariable('LAST_COMPLETED', latest.completed.join(','));
+              core.exportVariable('NEXT_STEP', latest.next);
+            }
+</code></pre>
+    </div>
+  </div>
+
+  <div class="exam-tip">
+    <div class="et-label">🎯 Exam Tips — Domain 3</div>
+    <ul>
+      <li>Know the <strong>3 memory types</strong>: short-term (context window), long-term (artifacts/files), external (issues/APIs)</li>
+      <li><strong>Context drift</strong> = agent deviates from original goal. Detection = compare current scope vs original scope</li>
+      <li><strong>Durable artifacts</strong> are the exam answer for "how does an agent resume without repeating steps"</li>
+      <li>Stale context = agent reads old cached data. Fix = fetch fresh state at start of every run</li>
+      <li><strong>Memory expiration</strong>: set retention-days on artifacts — don't keep forever, but keep long enough to resume</li>
+    </ul>
+  </div>
+
+  <div class="slabel">Domain 3 Checklist</div>
+  <div class="checklist" id="cl-d3">
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know 3 memory types + when to use each</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand context drift and how to detect it</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Can implement state save/resume with artifacts</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know how to use GitHub Issues as external memory</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand stale context problem + fix</span></label>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     DOMAIN 4
+══════════════════════════════════════ -->
+<section class="domain" id="d4">
+  <div class="domain-header">
+    <div class="domain-badge" style="background:rgba(239,68,68,.12);border-color:var(--d4);color:var(--d4)">D4</div>
+    <div class="domain-meta">
+      <div class="domain-num" style="color:var(--d4)">Domain 4 · 15–20%</div>
+      <div class="domain-title">Perform Evaluation, Error Analysis &amp; Tuning</div>
+      <div class="domain-weight">Did the agent do the right thing? If not — why? And how do you fix it?</div>
+    </div>
+  </div>
+
+  <div class="plain-box" style="border-left-color:var(--d4)">
+    <div class="pb-label" style="color:var(--d4)">In Plain English</div>
+    <p>Deploying an agent is not the end — it's the beginning. You need to measure whether it's doing the right thing (evaluation), figure out why it went wrong (error analysis), and improve it based on what you find (tuning). Think of it as a continuous feedback loop: run → measure → diagnose → improve → repeat.</p>
+  </div>
+
+  <div class="analogy"><span>🔬</span><div><strong>Analogy:</strong> Imagine a new employee. You don't just send them to work and hope for the best — you check their output (evaluation), debug their mistakes (error analysis), and give them better instructions over time (tuning). Agents are the same.</div></div>
+
+  <div class="slabel">Key Concepts</div>
+  <div class="concepts-grid">
+    <div class="concept-card">
+      <div class="cc-icon">📐</div>
+      <div class="cc-title">Quantitative Signals</div>
+      <div class="cc-desc">Measurable: test pass rate, lint error count, build success/fail, code coverage %, security scan findings. These are automated and objective.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🗣️</div>
+      <div class="cc-title">Qualitative Signals</div>
+      <div class="cc-desc">Human judgment: PR description quality, code readability, review feedback scores. Harder to automate but captures what numbers miss.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🧩</div>
+      <div class="cc-title">Reasoning Errors</div>
+      <div class="cc-desc">Agent made a bad plan. Wrong approach, misunderstood the task. Fix: improve instructions, give examples, add constraints to system prompt.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🔧</div>
+      <div class="cc-title">Tool Misuse</div>
+      <div class="cc-desc">Agent called the wrong tool, wrong parameters, or wrong order. Fix: clarify tool descriptions, add tool examples, restrict available tools.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">📭</div>
+      <div class="cc-title">Context Issues</div>
+      <div class="cc-desc">Agent had wrong or missing information — stale cache, incomplete repo context. Fix: improve memory scoping, fetch fresh context at start.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🌍</div>
+      <div class="cc-title">Environment Issues</div>
+      <div class="cc-desc">Wrong branch, missing secret, incorrect permissions. Fix: validate environment at workflow start before agent runs.</div>
+    </div>
+  </div>
+
+  <div class="slabel">Code Examples</div>
+  <div class="code-section">
+    <div class="code-tabs">
+      <button class="ctab active" onclick="switchTab('d4',0)">Evaluation Workflow</button>
+      <button class="ctab" onclick="switchTab('d4',1)">Success Criteria</button>
+      <button class="ctab" onclick="switchTab('d4',2)">Tuning Instructions</button>
+    </div>
+
+    <div class="code-panel active" data-domain="d4" data-idx="0">
+      <div class="code-label" style="color:var(--d4)"><span>Agent evaluation pipeline</span><span>YAML</span></div>
+      <div class="code-exp">After an agent completes a task, this evaluation workflow runs automatically. It checks quantitative signals: test pass rate, lint errors, security scan. Fails loudly if the agent didn't meet success criteria.</div>
+      <pre><code class="language-yaml">name: Evaluate Agent Output
+
+on:
+  workflow_run:
+    workflows: ["Copilot Agent — Plan then Act"]
+    types: [completed]
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.conclusion == 'success'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # Download what the agent produced
+      - name: Download agent output artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: agent-output-${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      # ── QUANTITATIVE SIGNALS ──
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests (quantitative)
+        id: tests
+        run: |
+          npm test -- --json --outputFile=test-results.json || true
+          PASS=$(cat test-results.json | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['numPassedTests'])")
+          FAIL=$(cat test-results.json | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['numFailedTests'])")
+          echo "TESTS_PASS=$PASS" >> $GITHUB_ENV
+          echo "TESTS_FAIL=$FAIL" >> $GITHUB_ENV
+          echo "passed=$PASS" >> $GITHUB_OUTPUT
+          echo "failed=$FAIL" >> $GITHUB_OUTPUT
+
+      - name: Lint check (quantitative)
+        id: lint
+        run: |
+          npx eslint . --format json --output-file lint-results.json || true
+          ERRORS=$(cat lint-results.json | python3 -c "import sys,json; d=json.load(sys.stdin); print(sum(f['errorCount'] for f in d))")
+          echo "LINT_ERRORS=$ERRORS" >> $GITHUB_ENV
+
+      - name: CodeQL security scan (quantitative)
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: agent-output-review
+
+      # ── EVALUATE AGAINST SUCCESS CRITERIA ──
+      - name: Check success criteria
+        run: |
+          python3 - <<'EOF'
+          import os, sys
+
+          tests_fail = int(os.environ.get('TESTS_FAIL', 0))
+          lint_errors = int(os.environ.get('LINT_ERRORS', 0))
+
+          results = {
+              'tests_passing': tests_fail == 0,
+              'no_lint_errors': lint_errors == 0,
+          }
+
+          print("=== Evaluation Results ===")
+          for criterion, passed in results.items():
+              status = "✅ PASS" if passed else "❌ FAIL"
+              print(f"{status} — {criterion}")
+
+          if not all(results.values()):
+              print("\n❌ Agent output FAILED evaluation")
+              sys.exit(1)
+          else:
+              print("\n✅ Agent output PASSED all criteria")
+          EOF
+
+      # Post evaluation summary as PR comment
+      - name: Post evaluation summary
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pass = process.env.TESTS_FAIL === '0' ? '✅' : '❌';
+            github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `## Agent Evaluation Report\n| Signal | Result |\n|---|---|\n| Tests | ${pass} ${process.env.TESTS_PASS} passed, ${process.env.TESTS_FAIL} failed |\n| Lint | ${process.env.LINT_ERRORS === '0' ? '✅' : '❌'} ${process.env.LINT_ERRORS} errors |`
+            });
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d4" data-idx="1">
+      <div class="code-label" style="color:var(--d4)"><span>Success criteria definition</span><span>JSON</span></div>
+      <div class="code-exp">Define success criteria BEFORE the agent runs. This JSON is referenced by both the agent (what to aim for) and the evaluator (what to check). Always include both quantitative and qualitative criteria.</div>
+      <pre><code class="language-json">{
+  "task": "refactor-auth-module",
+  "success_criteria": {
+
+    "quantitative": {
+      "test_pass_rate": { "min": 100, "unit": "percent" },
+      "new_lint_errors": { "max": 0 },
+      "new_security_findings": { "max": 0 },
+      "files_modified": { "max": 5, "paths": ["src/auth/"] },
+      "lines_added": { "max": 200 },
+      "lines_removed": { "min": 10, "reason": "refactor should reduce code" }
+    },
+
+    "qualitative": {
+      "pr_description": "Explains problem, solution, and test plan",
+      "code_readability": "Functions renamed to be self-explanatory",
+      "backward_compatible": "No breaking API changes"
+    },
+
+    "automated_checks": [
+      "npm test",
+      "npx eslint src/auth/",
+      "codeql-analysis"
+    ],
+
+    "human_review_required": true,
+    "human_review_criteria": [
+      "Code logic is correct (not just passing tests)",
+      "No unintended side effects",
+      "Follows team coding standards"
+    ]
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d4" data-idx="2">
+      <div class="code-label" style="color:var(--d4)"><span>Tuning agent instructions (before vs after)</span><span>Markdown</span></div>
+      <div class="code-exp">Tuning = improving agent behavior based on evaluation results. The most effective lever is usually the instructions file. Here's a before/after showing how to tune for common failure modes.</div>
+      <pre><code class="language-markdown">## BEFORE TUNING (vague, causes reasoning errors)
+
+You are a helpful coding agent. Please help fix bugs in the codebase.
+Use the available tools to read and write files.
+Try to be thorough.
+
+---
+
+## AFTER TUNING (specific, prevents common failures)
+
+# Coding Agent — Bug Fix Specialist
+
+## Your Task
+Fix the specific bug described in the GitHub issue.
+Do NOT refactor unrelated code, even if you notice improvements.
+
+## Required Process (follow in order, no skipping)
+1. READ the issue description completely
+2. READ the files mentioned in the issue
+3. OUTPUT a plan with: root cause, proposed fix, affected files
+4. WAIT — do not modify files until plan step is confirmed
+5. WRITE only the minimum change needed to fix the bug
+6. VERIFY by running the test that covers this bug
+
+## Tool Usage Rules
+- Use `read_file` before `write_file` — always understand before changing
+- If `write_file` fails, do NOT retry more than 2 times — escalate instead
+- Never call `create_pull_request` until all tests pass
+
+## Common Mistakes to Avoid (learned from past runs)
+- Do NOT modify migration files — this caused production incidents
+- Do NOT change function signatures — breaks API consumers
+- Do NOT add new dependencies without flagging in PR description
+
+## If Unsure
+Post a comment on the issue asking for clarification.
+It is better to ask than to guess and cause a regression.
+</code></pre>
+    </div>
+  </div>
+
+  <div class="exam-tip">
+    <div class="et-label">🎯 Exam Tips — Domain 4</div>
+    <ul>
+      <li><strong>4 root cause types</strong>: reasoning error, tool misuse, context issue, environment issue — memorize these</li>
+      <li>Evaluation uses <strong>both</strong> quantitative (automated) AND qualitative (human) signals</li>
+      <li>CodeQL, ESLint, test runners = <strong>automated evaluation signals</strong></li>
+      <li>Tuning order: instructions first → memory scope second → tool access third</li>
+      <li>Success criteria must be defined <strong>before</strong> agent runs, not after</li>
+    </ul>
+  </div>
+
+  <div class="slabel">Domain 4 Checklist</div>
+  <div class="checklist" id="cl-d4">
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know quantitative vs qualitative eval signals</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Memorize 4 root cause categories</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Can write a success criteria JSON</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand tuning levers: instructions, memory, tools</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know CodeQL as an automated eval signal</span></label>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     DOMAIN 5
+══════════════════════════════════════ -->
+<section class="domain" id="d5">
+  <div class="domain-header">
+    <div class="domain-badge" style="background:rgba(139,92,246,.12);border-color:var(--d5);color:var(--d5)">D5</div>
+    <div class="domain-meta">
+      <div class="domain-num" style="color:var(--d5)">Domain 5 · 15–20%</div>
+      <div class="domain-title">Orchestrate Multi-Agent Coordination</div>
+      <div class="domain-weight">Multiple specialized agents working together — without stepping on each other</div>
+    </div>
+  </div>
+
+  <div class="plain-box" style="border-left-color:var(--d5)">
+    <div class="pb-label" style="color:var(--d5)">In Plain English</div>
+    <p>One agent can only do so much. For complex tasks you need a team of specialized agents: one that plans, one that codes, one that reviews, one that tests, one that writes docs. The challenge is making them work together without conflicts — like two agents editing the same file at the same time, or doing the same work twice.</p>
+  </div>
+
+  <div class="analogy"><span>🏭</span><div><strong>Analogy:</strong> A car assembly line. Each station (agent) is specialized and does one thing well. The conveyor belt (orchestrator) coordinates the flow. If station 3 fails, the line pauses — it doesn't let station 4 install parts on a broken chassis.</div></div>
+
+  <div class="slabel">Key Concepts</div>
+  <div class="concepts-grid">
+    <div class="concept-card">
+      <div class="cc-icon">➡️</div>
+      <div class="cc-title">Sequential Pattern</div>
+      <div class="cc-desc">Agent A → Agent B → Agent C. Each agent waits for the previous to finish. Use when agents depend on each other's output. Simple and safe.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">⚡</div>
+      <div class="cc-title">Parallel Pattern</div>
+      <div class="cc-desc">Agents A, B, C run at the same time. Faster, but requires isolation — each agent must work in its own scope to avoid conflicts.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">👑</div>
+      <div class="cc-title">Hierarchical Pattern</div>
+      <div class="cc-desc">An orchestrator agent directs sub-agents, receives their outputs, and makes decisions. The orchestrator holds the plan; sub-agents execute parts of it.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">⚔️</div>
+      <div class="cc-title">Conflict Detection</div>
+      <div class="cc-desc">Two agents editing the same file = conflict. Detect via file locking, agent scope isolation, or output diffing before merge.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">📜</div>
+      <div class="cc-title">Handoff Documentation</div>
+      <div class="cc-desc">When Agent A finishes and hands to Agent B, document: what was done, key decisions, open questions, output artifacts. Never silent handoffs.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">↩️</div>
+      <div class="cc-title">Multi-Agent Rollback</div>
+      <div class="cc-desc">When an agent fails mid-pipeline, you may need to roll back all previous agents' work. Design with compensation transactions in mind.</div>
+    </div>
+  </div>
+
+  <div class="slabel">Code Examples</div>
+  <div class="code-section">
+    <div class="code-tabs">
+      <button class="ctab active" onclick="switchTab('d5',0)">Sequential Pipeline</button>
+      <button class="ctab" onclick="switchTab('d5',1)">Parallel Agents</button>
+      <button class="ctab" onclick="switchTab('d5',2)">Conflict Detection</button>
+    </div>
+
+    <div class="code-panel active" data-domain="d5" data-idx="0">
+      <div class="code-label" style="color:var(--d5)"><span>Sequential multi-agent pipeline</span><span>YAML</span></div>
+      <div class="code-exp">Planner → Coder → Reviewer → Tester. Each agent uses the previous one's output. The "needs" keyword enforces sequential execution. Outputs pass via GitHub Actions outputs or artifacts.</div>
+      <pre><code class="language-yaml">name: Multi-Agent Sequential Pipeline
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  # ── AGENT 1: PLANNER ──
+  planner-agent:
+    if: github.event.label.name == 'agent-implement'
+    runs-on: ubuntu-latest
+    outputs:
+      plan: ${{ steps.plan.outputs.plan }}
+      branch: ${{ steps.branch.outputs.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create work branch
+        id: branch
+        run: |
+          BRANCH="agent/issue-${{ github.event.issue.number }}"
+          git checkout -b $BRANCH
+          git push origin $BRANCH
+          echo "name=$BRANCH" >> $GITHUB_OUTPUT
+
+      - name: Generate implementation plan
+        id: plan
+        run: |
+          # Planner reads issue and creates structured plan
+          PLAN=$(cat << 'EOF'
+          {"steps":["Create auth helper","Update token validator","Add tests"],"files":["src/auth/helper.js","src/auth/validator.js","tests/auth.test.js"],"strategy":"minimal-change"}
+          EOF
+          )
+          echo "plan=$PLAN" >> $GITHUB_OUTPUT
+          echo $PLAN > plan.json
+      - uses: actions/upload-artifact@v4
+        with: { name: plan, path: plan.json }
+
+  # ── AGENT 2: CODER (needs planner) ──
+  coder-agent:
+    needs: planner-agent
+    runs-on: ubuntu-latest
+    outputs:
+      pr_number: ${{ steps.pr.outputs.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.planner-agent.outputs.branch }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: plan }
+      - name: Implement plan
+        run: |
+          echo "Executing plan: $(cat plan.json)"
+          # Coder agent implements the planned steps
+          echo "// Generated by coder agent" > src/auth/helper.js
+          git config user.name "coder-agent"
+          git config user.email "agent@noreply"
+          git add .
+          git commit -m "agent(coder): implement auth helper"
+          git push origin ${{ needs.planner-agent.outputs.branch }}
+      - name: Open draft PR
+        id: pr
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = await github.rest.pulls.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: `agent: resolve #${{ github.event.issue.number }}`,
+              head: '${{ needs.planner-agent.outputs.branch }}',
+              base: 'main', draft: true,
+              body: 'Created by coder-agent. Awaiting review-agent.'
+            });
+            core.setOutput('number', pr.data.number);
+
+  # ── AGENT 3: REVIEWER (needs coder) ──
+  reviewer-agent:
+    needs: [planner-agent, coder-agent]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.planner-agent.outputs.branch }}" }
+      - name: Review changes
+        run: |
+          git diff main..HEAD --stat
+          # Reviewer agent checks code quality
+          npm run lint || echo "Lint issues found"
+      - name: Add review comment to PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: ${{ needs.coder-agent.outputs.pr_number }},
+              body: '## 🤖 Reviewer Agent Report\n✅ Code structure looks correct\n⚠️ Manual human review still required before merge'
+            });
+
+  # ── AGENT 4: TESTER (needs reviewer) ──
+  tester-agent:
+    needs: reviewer-agent
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.planner-agent.outputs.branch }}" }
+      - run: npm ci && npm test
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d5" data-idx="1">
+      <div class="code-label" style="color:var(--d5)"><span>Parallel agents with isolation</span><span>YAML</span></div>
+      <div class="code-exp">Security agent and docs agent run in parallel (no dependency). They work on isolated files so there's no conflict. Results merge in the final job.</div>
+      <pre><code class="language-yaml">name: Parallel Agents
+
+on: [pull_request]
+
+jobs:
+  # These two run in PARALLEL (no 'needs')
+  security-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Security scan agent
+        run: |
+          # Works only in its own scope — does not write to repo
+          npx audit-ci --moderate
+          echo '{"status":"pass","findings":0}' > security-report.json
+      - uses: actions/upload-artifact@v4
+        with: { name: security-report, path: security-report.json }
+
+  docs-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update documentation
+        run: |
+          # Scoped ONLY to docs/ — cannot touch src/
+          echo "Updated $(date)" >> docs/CHANGELOG.md
+          echo '{"updated":true,"files":["docs/CHANGELOG.md"]}' > docs-report.json
+      - uses: actions/upload-artifact@v4
+        with: { name: docs-report, path: docs-report.json }
+
+  # Merge results — runs AFTER both parallel agents
+  merge-results:
+    needs: [security-agent, docs-agent]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: security-report }
+      - uses: actions/download-artifact@v4
+        with: { name: docs-report }
+
+      - name: Combine reports and check for conflicts
+        run: |
+          python3 - <<'EOF'
+          import json
+
+          with open('security-report.json') as f:
+              sec = json.load(f)
+          with open('docs-report.json') as f:
+              docs = json.load(f)
+
+          # Check neither agent touched the other's scope
+          # (in real impl, compare file lists)
+          print("Security agent findings:", sec['findings'])
+          print("Docs agent updated:", docs['files'])
+          print("No conflicts detected ✅")
+          EOF
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d5" data-idx="2">
+      <div class="code-label" style="color:var(--d5)"><span>Conflict detection between agents</span><span>Python + YAML</span></div>
+      <div class="code-exp">Before merging outputs from parallel agents, check if they modified the same files. This prevents silent merge conflicts where one agent's work overwrites another's.</div>
+      <pre><code class="language-yaml">      - name: Detect agent conflicts
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+
+          # Load file manifests from each agent's output
+          agent_files = {
+              'coder-agent':   ['src/auth/helper.js', 'src/auth/validator.js'],
+              'refactor-agent':['src/auth/validator.js', 'src/auth/utils.js'],
+              'docs-agent':    ['docs/auth.md']
+          }
+
+          # Find overlapping files
+          conflicts = []
+          agents = list(agent_files.keys())
+          for i in range(len(agents)):
+              for j in range(i+1, len(agents)):
+                  a1, a2 = agents[i], agents[j]
+                  overlap = set(agent_files[a1]) & set(agent_files[a2])
+                  if overlap:
+                      conflicts.append({
+                          'agents': [a1, a2],
+                          'files': list(overlap),
+                          'resolution': 'halt-and-escalate'
+                      })
+
+          if conflicts:
+              print("❌ CONFLICTS DETECTED:")
+              for c in conflicts:
+                  print(f"  {c['agents'][0]} + {c['agents'][1]}: {c['files']}")
+              print("\nResolution: Halt pipeline and notify human")
+              sys.exit(1)
+          else:
+              print("✅ No conflicts — safe to merge agent outputs")
+          EOF
+
+      - name: Escalate conflict to human
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: '⚠️ Multi-agent conflict: overlapping file edits',
+              body: 'Two agents modified the same files. Pipeline halted. Human resolution required.\n\nSee run logs for details.',
+              labels: ['agent-conflict', 'needs-human']
+            });
+</code></pre>
+    </div>
+  </div>
+
+  <div class="exam-tip">
+    <div class="et-label">🎯 Exam Tips — Domain 5</div>
+    <ul>
+      <li>Know the <strong>3 orchestration patterns</strong>: sequential, parallel, hierarchical — and when to use each</li>
+      <li><strong>Isolation</strong> is required for parallel agents — each must have its own file scope</li>
+      <li>Conflicts: overlapping edits, duplicated effort, contradictory outputs — know all 3</li>
+      <li><strong>Handoffs must be documented</strong> — silent handoffs between agents are an anti-pattern</li>
+      <li>Multi-agent rollback = each agent must support a rollback step; orchestrator triggers them in reverse order</li>
+      <li>GitHub Actions <code>needs</code> keyword = sequential. No <code>needs</code> = parallel.</li>
+    </ul>
+  </div>
+
+  <div class="slabel">Domain 5 Checklist</div>
+  <div class="checklist" id="cl-d5">
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know 3 orchestration patterns + when to use each</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand agent isolation for parallel execution</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Can detect overlapping file conflicts between agents</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know how to document handoffs</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand multi-agent rollback pattern</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know GitHub Actions needs keyword for sequencing</span></label>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     DOMAIN 6
+══════════════════════════════════════ -->
+<section class="domain" id="d6">
+  <div class="domain-header">
+    <div class="domain-badge" style="background:rgba(236,72,153,.12);border-color:var(--d6);color:var(--d6)">D6</div>
+    <div class="domain-meta">
+      <div class="domain-num" style="color:var(--d6)">Domain 6 · 10–15%</div>
+      <div class="domain-title">Implement Guardrails &amp; Accountability</div>
+      <div class="domain-weight">Prevent agents from doing things they shouldn't — without killing their speed</div>
+    </div>
+  </div>
+
+  <div class="plain-box" style="border-left-color:var(--d6)">
+    <div class="pb-label" style="color:var(--d6)">In Plain English</div>
+    <p>Guardrails are rules that stop agents before they do something risky or irreversible. The key challenge: if you put guardrails on everything, the agent is slow and useless. If you put them on nothing, the agent can cause real damage. The exam tests your ability to find the right balance — gate only the things that genuinely need it.</p>
+  </div>
+
+  <div class="analogy"><span>🚗</span><div><strong>Analogy:</strong> Lane-assist in a car. It doesn't stop you driving — it only activates when you're about to do something dangerous. Low-risk driving (straight road) = fully autonomous. High-risk (sharp curve, wet road) = intervention kicks in. Same logic for agents.</div></div>
+
+  <div class="slabel">Key Concepts</div>
+  <div class="concepts-grid">
+    <div class="concept-card">
+      <div class="cc-icon">🟢</div>
+      <div class="cc-title">Low Risk → Full Auto</div>
+      <div class="cc-desc">Read files, suggest changes, run tests, create branches, post comments. Let agents do these freely — no approval needed. Gating these slows everything down.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🟡</div>
+      <div class="cc-title">Medium Risk → Audit Log</div>
+      <div class="cc-desc">Create PRs, post reviews, open issues. Agent does these automatically but every action is logged and attributable. Easy to audit and undo.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🔴</div>
+      <div class="cc-title">High Risk → Human Gate</div>
+      <div class="cc-desc">Merge to main, deploy to production, delete data, modify CI/CD pipelines. These require explicit human approval — irreversible or compliance-sensitive.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🔐</div>
+      <div class="cc-title">Least Privilege</div>
+      <div class="cc-desc">Give agents exactly the permissions they need — no more. Use fine-grained GitHub tokens scoped to specific repos and operations. Never use admin tokens for agents.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">🧑‍⚖️</div>
+      <div class="cc-title">Human-in-the-Loop</div>
+      <div class="cc-desc">GitHub Environments with required reviewers. Agent creates the PR, human approves before merge. Preserves speed (agent does all the work) while maintaining control.</div>
+    </div>
+    <div class="concept-card">
+      <div class="cc-icon">📋</div>
+      <div class="cc-title">Responsible AI</div>
+      <div class="cc-desc">Fairness, reliability, safety, privacy, inclusiveness, transparency, accountability. These 6 Microsoft RAI principles apply to agents — agents must be auditable and correctable.</div>
+    </div>
+  </div>
+
+  <div class="slabel">Code Examples</div>
+  <div class="code-section">
+    <div class="code-tabs">
+      <button class="ctab active" onclick="switchTab('d6',0)">Approval Gate</button>
+      <button class="ctab" onclick="switchTab('d6',1)">Branch Protection</button>
+      <button class="ctab" onclick="switchTab('d6',2)">Least Privilege Token</button>
+    </div>
+
+    <div class="code-panel active" data-domain="d6" data-idx="0">
+      <div class="code-label" style="color:var(--d6)"><span>Human approval gate via GitHub Environment</span><span>YAML</span></div>
+      <div class="code-exp">GitHub Environments with required reviewers = the standard human-in-the-loop guardrail. The agent does all the work, but a human must click "Approve" before the high-risk step runs. Set up the environment in Settings → Environments → Required reviewers.</div>
+      <pre><code class="language-yaml">name: Agent with Guardrails
+
+on: [push]
+
+jobs:
+  # ── LOW RISK: fully autonomous (no gate) ──
+  agent-analyze:
+    runs-on: ubuntu-latest
+    # No 'environment' needed — read-only analysis
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyze codebase
+        run: echo "Agent reading and analyzing — no approval needed"
+      - name: Run tests
+        run: npm test
+
+  # ── MEDIUM RISK: auto-runs but fully logged ──
+  agent-create-pr:
+    needs: agent-analyze
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply changes and open PR
+        run: |
+          git checkout -b agent/fix-$(date +%s)
+          echo "fix applied" >> CHANGES.md
+          git add . && git commit -m "agent: apply fix"
+          git push origin HEAD
+      - name: Create PR (logged, auditable)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.pulls.create({
+              owner: context.repo.owner, repo: context.repo.repo,
+              title: 'agent: automated fix', head: 'agent/fix',
+              base: 'main',
+              body: '**Created by:** agent-workflow\n**Run:** ' + context.runId
+            });
+
+  # ── HIGH RISK: requires human approval ──
+  agent-deploy-production:
+    needs: agent-create-pr
+    runs-on: ubuntu-latest
+    environment: production          # ← This is the guardrail
+    # production env has required reviewers configured in GitHub Settings
+    # Workflow PAUSES here until a human approves
+    steps:
+      - name: Deploy to production
+        run: |
+          echo "Human approved — deploying to production"
+          # Deploy commands here
+
+  # ── HIGH RISK: merge to main also gated ──
+  agent-merge:
+    needs: agent-create-pr
+    runs-on: ubuntu-latest
+    environment: merge-approval       # ← Another guardrail
+    steps:
+      - name: Merge approved PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            // Only runs after human clicks approve in the environment
+            console.log('Merging after human approval');
+</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d6" data-idx="1">
+      <div class="code-label" style="color:var(--d6)"><span>Branch protection rules as guardrails</span><span>Bash (gh CLI)</span></div>
+      <div class="code-exp">Branch protection rules are the infrastructure-level guardrail. Even if an agent has write access, it cannot bypass these. Set them up via gh CLI or GitHub Settings.</div>
+      <pre><code class="language-bash">#!/bin/bash
+# Set up branch protection guardrails via gh CLI
+
+REPO="ahsanmunyr/my-repo"
+
+# Protect main branch — agents cannot directly push
+gh api repos/$REPO/branches/main/protection \
+  --method PUT \
+  --input - <<'EOF'
+{
+  "required_status_checks": {
+    "strict": true,
+    "contexts": ["agent-evaluation", "tests", "security-scan"]
+  },
+  "enforce_admins": true,
+  "required_pull_request_reviews": {
+    "required_approving_review_count": 1,
+    "dismiss_stale_reviews": true,
+    "require_code_owner_reviews": true
+  },
+  "restrictions": null,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "block_creations": false
+}
+EOF
+
+echo "✅ Main branch protected"
+echo "   - Agents must open PRs (cannot push directly)"
+echo "   - 1 human approval required to merge"
+echo "   - All status checks (tests + evaluation) must pass"
+echo "   - Force pushes blocked"</code></pre>
+    </div>
+
+    <div class="code-panel" data-domain="d6" data-idx="2">
+      <div class="code-label" style="color:var(--d6)"><span>Least-privilege fine-grained token for agents</span><span>YAML + Markdown</span></div>
+      <div class="code-exp">Never give agents full admin tokens. Use GITHUB_TOKEN with specific permissions, or create a fine-grained PAT scoped to exactly what the agent needs. The exam tests that you know to scope permissions per workflow.</div>
+      <pre><code class="language-yaml"># In your agent workflow — always declare minimal permissions
+name: Least-Privilege Agent
+
+on: [pull_request]
+
+# Declare ONLY the permissions this agent needs
+permissions:
+  contents: read          # read files — not write
+  pull-requests: write    # post review comments
+  issues: write           # create issues for escalation
+  # NOT included:
+  # - actions: write       (can't modify workflows)
+  # - packages: write      (can't publish packages)
+  # - deployments: write   (can't trigger deploys)
+  # - admin: none          (never for agents)
+
+jobs:
+  review-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Scoped to PR branch only — not full repo history
+          ref: ${{ github.head_ref }}
+          fetch-depth: 1       # shallow clone — minimum needed
+
+      - name: Review PR changes
+        env:
+          # Use scoped GITHUB_TOKEN, not a PAT
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Agent running with read-only repo access"
+          echo "Can post PR comments but cannot push code"</code></pre>
+    </div>
+  </div>
+
+  <div class="exam-tip">
+    <div class="et-label">🎯 Exam Tips — Domain 6</div>
+    <ul>
+      <li><strong>Risk classification</strong>: low = auto, medium = log, high = human gate. Memorize this framework.</li>
+      <li>GitHub Environments with required reviewers = the standard human-in-the-loop implementation</li>
+      <li><strong>Least privilege</strong> = declare exact permissions in workflow YAML, never use admin token for agents</li>
+      <li>"Preserve velocity by minimizing approvals" = don't gate low-risk actions. This is explicitly in the exam objectives.</li>
+      <li><strong>Irreversible actions</strong> always need human approval: merging to main, production deploy, deleting data</li>
+      <li>Know the 6 Responsible AI principles — at least fairness, reliability, safety, transparency, accountability</li>
+    </ul>
+  </div>
+
+  <div class="slabel">Domain 6 Checklist</div>
+  <div class="checklist" id="cl-d6">
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know 3 autonomy levels (low/medium/high risk)</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Can set up GitHub Environment with required reviewers</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand least-privilege for workflow permissions</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know branch protection rules as guardrail</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Know 6 Responsible AI principles</span></label>
+    <label class="chk"><input type="checkbox"><div class="chk-box">✓</div><span class="chk-lbl">Understand CODEOWNERS as human-gate mechanism</span></label>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     QUICK REFERENCE
+══════════════════════════════════════ -->
+<section class="qref" id="qref">
+  <h2 class="sec-title">Quick <em>Reference</em></h2>
+  <div class="term-grid">
+    <div class="term-card"><div class="term-name">MCP (Model Context Protocol)</div><div class="term-def">Open standard for connecting AI agents to tools. Like a USB port for agents. GitHub has its own remote MCP server at api.githubcopilot.com/mcp/</div></div>
+    <div class="term-card"><div class="term-name">Plan-then-Act</div><div class="term-def">Agent outputs a structured plan first. Plan is validated. Only then does execution begin. Never plan + act in one atomic step.</div></div>
+    <div class="term-card"><div class="term-name">Context Drift</div><div class="term-def">When an agent deviates from its original goal during a long run. Detect by comparing current scope vs original goal. Correct by re-injecting original goal.</div></div>
+    <div class="term-card"><div class="term-name">Durable Artifact</div><div class="term-def">Files, PR comments, GitHub issues used as persistent agent state. Allows agents to resume without repeating completed steps.</div></div>
+    <div class="term-card"><div class="term-name">Least Privilege</div><div class="term-def">Agents get exactly the permissions they need — nothing more. Declare specific permissions in workflow YAML. Never use admin tokens for agents.</div></div>
+    <div class="term-card"><div class="term-name">Human-in-the-Loop</div><div class="term-def">GitHub Environment with required reviewers. Agent does all work, human approves before irreversible action. Preserves speed while maintaining control.</div></div>
+    <div class="term-card"><div class="term-name">MCP Allow List</div><div class="term-def">Configuration that restricts which MCP servers/tools an agent can call. Prevents agents from connecting to untrusted tool providers.</div></div>
+    <div class="term-card"><div class="term-name">Escalation Path</div><div class="term-def">When an agent fails or gets stuck: retry → rollback → create GitHub Issue → notify human. Never let agents fail silently.</div></div>
+    <div class="term-card"><div class="term-name">Quantitative Signal</div><div class="term-def">Automated, measurable eval metric: test pass rate, lint error count, security findings, build status. Objective and repeatable.</div></div>
+    <div class="term-card"><div class="term-name">Qualitative Signal</div><div class="term-def">Human-judged eval metric: code readability, PR description quality, review scores. Captures what numbers miss.</div></div>
+    <div class="term-card"><div class="term-name">Branch Scope</div><div class="term-def">Agent works only on its own branch — never directly on main. Creates feature branch, does work, opens PR for human review.</div></div>
+    <div class="term-card"><div class="term-name">copilot-instructions.md</div><div class="term-def">File at .github/copilot-instructions.md. Auto-read by GitHub Copilot. Defines agent role, behavior rules, success criteria, and constraints.</div></div>
+    <div class="term-card"><div class="term-name">Reasoning Error</div><div class="term-def">Agent made a bad plan or misunderstood the task. Root cause. Fix via better instructions, examples, and constraints in system prompt.</div></div>
+    <div class="term-card"><div class="term-name">Tool Misuse</div><div class="term-def">Agent called wrong tool, wrong params, or in wrong order. Root cause. Fix by clarifying tool descriptions, restricting available tools.</div></div>
+    <div class="term-card"><div class="term-name">Orchestrator Pattern</div><div class="term-def">A controller agent that directs sub-agents, receives their outputs, and coordinates the overall workflow. Sub-agents execute; orchestrator decides.</div></div>
+    <div class="term-card"><div class="term-name">Responsible AI (RAI)</div><div class="term-def">Microsoft's 6 principles: Fairness, Reliability &amp; Safety, Privacy &amp; Security, Inclusiveness, Transparency, Accountability. Applied to agent design and governance.</div></div>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<footer>
+  <a href="index.html">← Back to Roadmap</a> &nbsp;·&nbsp;
+  GH-600 Study Hub &nbsp;·&nbsp;
+  <a href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-600" target="_blank">Official Study Guide ↗</a> &nbsp;·&nbsp;
+  <a href="https://ghcertdemo.starttest.com/" target="_blank">Exam Sandbox ↗</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markdown.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+
+<script>
+  // ── TAB SWITCHER ──
+  function switchTab(domain, idx) {
+    const panels = document.querySelectorAll(`.code-panel[data-domain="${domain}"]`);
+    const tabs   = document.querySelectorAll(`#d${domain.replace('d','')} .ctab`);
+    panels.forEach((p,i) => p.classList.toggle('active', i === idx));
+    tabs.forEach((t,i)   => t.classList.toggle('active', i === idx));
+    // Re-highlight new panel
+    Prism.highlightAllUnder(panels[idx]);
+  }
+
+  // ── CHECKLIST ──
+  document.querySelectorAll('.chk').forEach((item, i) => {
+    const cb  = item.querySelector('input');
+    const key = 'gh600_chk_' + i;
+    if (localStorage.getItem(key) === '1') {
+      cb.checked = true;
+      item.classList.add('done');
+    }
+    item.addEventListener('click', () => {
+      cb.checked = !cb.checked;
+      item.classList.toggle('done', cb.checked);
+      localStorage.setItem(key, cb.checked ? '1' : '0');
+    });
+  });
+
+  // ── SMOOTH SCROLL for domain nav ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const el = document.querySelector(a.getAttribute('href'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ── HIGHLIGHT ALL ──
+  Prism.highlightAll();
+</script>
+</body>
+</html>
