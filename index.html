@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic AI Developer Roadmap 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:          #07070f;
+      --bg-card:     #0e0e1c;
+      --bg-hover:    #13132a;
+      --border:      #1a1a35;
+      --cyan:        #00d4ff;
+      --purple:      #8b5cf6;
+      --green:       #10b981;
+      --orange:      #f59e0b;
+      --red:         #ef4444;
+      --text:        #e2e8f0;
+      --muted:       #64748b;
+      --dim:         #94a3b8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(139,92,246,.07) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 85%, rgba(0,212,255,.06) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 88px 24px 64px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,212,255,.08);
+      border: 1px solid rgba(0,212,255,.25);
+      color: var(--cyan);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-pill span {
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 0%, #00d4ff 45%, #8b5cf6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--dim);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin: 0 auto 44px;
+    }
+
+    /* progress */
+    .prog-wrap { max-width: 560px; margin: 0 auto; }
+
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .prog-label { color: var(--dim); font-weight: 500; }
+    .prog-pct   { color: var(--cyan); font-weight: 700; }
+
+    .prog-track {
+      height: 8px;
+      background: rgba(255,255,255,.05);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+      border-radius: 999px;
+      transition: width .5s ease;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 48px;
+    }
+    .section-title em { font-style: normal; color: var(--cyan); }
+
+    /* ── TIMELINE ── */
+    .timeline { padding: 24px 0 64px; }
+
+    .phase-row {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 0 20px;
+      margin-bottom: 4px;
+    }
+
+    .phase-spine {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .phase-dot {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .phase-dot:hover { transform: scale(1.08); }
+
+    .d0 { background: rgba(100,116,139,.15); border: 2px solid #475569; color: #94a3b8; }
+    .d1 { background: rgba(16,185,129,.12);  border: 2px solid var(--green);  color: var(--green);  box-shadow: 0 0 18px rgba(16,185,129,.2); }
+    .d2 { background: rgba(245,158,11,.12);  border: 2px solid var(--orange); color: var(--orange); box-shadow: 0 0 18px rgba(245,158,11,.2); }
+    .d3 { background: rgba(0,212,255,.12);   border: 2px solid var(--cyan);   color: var(--cyan);   box-shadow: 0 0 18px rgba(0,212,255,.2); }
+    .d4 { background: rgba(139,92,246,.15);  border: 2px solid var(--purple); color: var(--purple); box-shadow: 0 0 28px rgba(139,92,246,.3); }
+    .d5 { background: linear-gradient(135deg, rgba(139,92,246,.2), rgba(0,212,255,.2)); border: 2px solid var(--cyan); color: #fff; box-shadow: 0 0 32px rgba(0,212,255,.25); }
+
+    .phase-dot.done {
+      background: rgba(16,185,129,.2) !important;
+      border-color: var(--green) !important;
+      color: var(--green) !important;
+      box-shadow: 0 0 20px rgba(16,185,129,.35) !important;
+    }
+
+    .spine-line {
+      width: 2px;
+      flex: 1;
+      min-height: 36px;
+      background: linear-gradient(to bottom, rgba(255,255,255,.08), rgba(255,255,255,.01));
+      margin: 6px 0;
+    }
+
+    /* ── CARD ── */
+    .phase-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      transition: border-color .3s, box-shadow .3s;
+    }
+
+    .phase-card:hover  { border-color: rgba(255,255,255,.09); }
+    .phase-card.open   { border-color: rgba(0,212,255,.2); box-shadow: 0 0 30px rgba(0,212,255,.04); }
+
+    .card-head {
+      padding: 20px 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      user-select: none;
+      transition: background .2s;
+    }
+
+    .card-head:hover { background: rgba(255,255,255,.02); }
+
+    .head-text { flex: 1; }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .card-sub { font-size: 12.5px; color: var(--muted); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .t-time  { background: rgba(255,255,255,.05); color: var(--dim); }
+    .t-cert  { background: rgba(245,158,11,.12); color: var(--orange); border: 1px solid rgba(245,158,11,.25); }
+    .t-goal  { background: rgba(139,92,246,.18); color: #c4b5fd; border: 1px solid rgba(139,92,246,.35); animation: gpulse 2.4s infinite; }
+
+    @keyframes gpulse { 0%,100%{box-shadow:0 0 0 0 rgba(139,92,246,.3)} 50%{box-shadow:0 0 8px 2px rgba(139,92,246,.15)} }
+
+    .chevron { color: var(--muted); font-size: 20px; transition: transform .3s; flex-shrink: 0; }
+    .phase-card.open .chevron { transform: rotate(180deg); }
+
+    /* body */
+    .card-body { display: none; padding: 0 22px 22px; }
+    .phase-card.open .card-body { display: block; }
+
+    .body-divider { height: 1px; background: var(--border); margin-bottom: 18px; }
+
+    .body-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      margin: 18px 0 10px;
+    }
+
+    /* topics */
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 7px;
+    }
+
+    .topic {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 11px;
+      background: rgba(255,255,255,.025);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .topic:hover { background: rgba(255,255,255,.05); }
+
+    .topic input { display: none; }
+
+    .tick {
+      width: 17px; height: 17px;
+      border: 1.5px solid rgba(255,255,255,.15);
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+      font-size: 10px; font-weight: 800; color: transparent;
+    }
+
+    .topic.checked .tick {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .topic.checked .tlabel {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .tlabel { font-size: 12.5px; color: var(--dim); transition: color .2s; }
+
+    /* resources */
+    .resources { display: flex; flex-direction: column; gap: 7px; }
+
+    .res {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid rgba(255,255,255,.04);
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--dim);
+      transition: all .2s;
+    }
+
+    .res:hover {
+      background: rgba(0,212,255,.05);
+      border-color: rgba(0,212,255,.18);
+      color: var(--cyan);
+    }
+
+    .res-icon { font-size: 15px; flex-shrink: 0; }
+    .res-body { flex: 1; }
+    .res-name { font-size: 12.5px; font-weight: 600; }
+    .res-desc { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .res-arrow { font-size: 11px; opacity: .35; }
+
+    /* ── CERTIFICATES ── */
+    .certs { padding: 32px 0 72px; }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(0,0,0,.35);
+    }
+
+    .cert-card.goal {
+      border-color: rgba(139,92,246,.35);
+      background: linear-gradient(135deg, rgba(139,92,246,.06), rgba(0,212,255,.04));
+    }
+
+    .cert-card.goal::after {
+      content: '🎯 TARGET';
+      position: absolute;
+      top: 12px; right: 12px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--purple);
+      letter-spacing: .5px;
+    }
+
+    .cert-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .cert-info { flex: 1; }
+    .cert-name { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 3px; }
+    .cert-by   { font-size: 11px; color: var(--muted); margin-bottom: 7px; }
+    .cert-why  { font-size: 12px; color: var(--dim); line-height: 1.5; }
+
+    .cert-lvl {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 9px;
+    }
+
+    .lvl-b { background: rgba(16,185,129,.12); color: var(--green); }
+    .lvl-m { background: rgba(0,212,255,.12);  color: var(--cyan); }
+    .lvl-a { background: rgba(139,92,246,.12); color: #c4b5fd; }
+
+    /* ── QUICK LINKS ── */
+    .ql { padding: 0 0 80px; }
+
+    .ql-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .ql-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      text-decoration: none;
+      color: var(--dim);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all .2s;
+    }
+
+    .ql-link:hover {
+      color: var(--cyan);
+      border-color: rgba(0,212,255,.2);
+      background: rgba(0,212,255,.03);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer strong { color: var(--cyan); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .phase-row { grid-template-columns: 56px 1fr; gap: 0 14px; }
+      .phase-dot { width: 42px; height: 42px; font-size: 14px; }
+      .topics { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr; }
+      .tags { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-pill"><span></span>2025–2026 Career Roadmap</div>
+    <h1>Agentic AI<br>Developer</h1>
+    <p>Your complete path from foundation to <strong>GitHub Certified: Agentic AI Developer</strong> — the most valuable credential in the new era of AI-powered software.</p>
+    <div class="prog-wrap">
+      <div class="prog-top">
+        <span class="prog-label">Overall Progress</span>
+        <span class="prog-pct" id="pct">0%</span>
+      </div>
+      <div class="prog-track">
+        <div class="prog-fill" id="fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TIMELINE ── -->
+  <div class="timeline wrap">
+    <h2 class="section-title">Your <em>Learning Path</em></h2>
+
+    <!-- ── PHASE 0 ── -->
+    <div class="phase-row">
+      <div class="phase-spine">
+        <div class="phase-dot d0" id="dot-p0" onclick="toggle('p0')">0</div>
+        <div class="spine-line"></div>
+      </div>
+      <div class="phase-card" id="p0">
+        <div class="card-head" onclick="toggle('p0')">
+          <div class="head-text">
+            <div class="card-title">Prerequisites &amp; Foundation</div>
+            <div class="card-sub">Dev environment, Python, Git &amp; GitHub basics</div>
+          </div>
+          <div class="tags"><span class="tag t-time">2–4 weeks</span></div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="card-body">
+          <div class="body-divider"></div>
+          <div class="body-label">Topics to Complete</div>
+          <div class="topics" id="tp-p0">
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Python basics — functions, classes, loops</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Git — commit, branch, merge, pull request</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">GitHub account &amp; profile setup</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">REST APIs &amp; JSON</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Terminal / command line basics</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">VS Code + GitHub Copilot extension</span></label>
+          </div>
+          <div class="body-label">Resources</div>
+          <div class="resources">
+            <a class="res" href="https://skills.github.com/" target="_blank">
+              <span class="res-icon">🐙</span>
+              <div class="res-body"><div class="res-name">GitHub Skills</div><div class="res-desc">Free hands-on GitHub courses</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://docs.github.com/en/get-started" target="_blank">
+              <span class="res-icon">📖</span>
+              <div class="res-body"><div class="res-name">GitHub Docs: Get Started</div><div class="res-desc">Official GitHub beginner guide</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://learn.microsoft.com/en-us/training/paths/python-language/" target="_blank">
+              <span class="res-icon">🐍</span>
+              <div class="res-body"><div class="res-name">Microsoft Learn: Python Path</div><div class="res-desc">Python fundamentals from scratch</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PHASE 1 ── -->
+    <div class="phase-row">
+      <div class="phase-spine">
+        <div class="phase-dot d1" id="dot-p1" onclick="toggle('p1')">1</div>
+        <div class="spine-line"></div>
+      </div>
+      <div class="phase-card" id="p1">
+        <div class="card-head" onclick="toggle('p1')">
+          <div class="head-text">
+            <div class="card-title">AI &amp; LLM Fundamentals</div>
+            <div class="card-sub">How modern AI really works — models, prompts, Responsible AI</div>
+          </div>
+          <div class="tags">
+            <span class="tag t-time">4–6 weeks</span>
+            <span class="tag t-cert">🏅 Earn AI-900</span>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="card-body">
+          <div class="body-divider"></div>
+          <div class="body-label">Topics to Complete</div>
+          <div class="topics" id="tp-p1">
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">AI, ML, Deep Learning concepts</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">How LLMs work — tokens, context, temperature</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Prompt engineering basics</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Azure OpenAI Service overview</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Responsible AI — 6 principles</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Azure AI services overview</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Schedule &amp; pass AI-900 exam</span></label>
+          </div>
+          <div class="body-label">Resources</div>
+          <div class="resources">
+            <a class="res" href="https://learn.microsoft.com/en-us/training/paths/get-started-with-artificial-intelligence-on-azure/" target="_blank">
+              <span class="res-icon">🎓</span>
+              <div class="res-body"><div class="res-name">Microsoft Learn: AI-900 Learning Path</div><div class="res-desc">Official Azure AI Fundamentals prep</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/prompt-engineering" target="_blank">
+              <span class="res-icon">✏️</span>
+              <div class="res-body"><div class="res-name">Prompt Engineering Guide</div><div class="res-desc">Microsoft's official prompt engineering docs</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://learn.microsoft.com/en-us/training/modules/responsible-ai-principles/" target="_blank">
+              <span class="res-icon">⚖️</span>
+              <div class="res-body"><div class="res-name">Responsible AI Principles</div><div class="res-desc">Module directly tested on GH-600</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/" target="_blank">
+              <span class="res-icon">🏅</span>
+              <div class="res-body"><div class="res-name">Schedule AI-900 Exam</div><div class="res-desc">Microsoft Certified: Azure AI Fundamentals</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PHASE 2 ── -->
+    <div class="phase-row">
+      <div class="phase-spine">
+        <div class="phase-dot d2" id="dot-p2" onclick="toggle('p2')">2</div>
+        <div class="spine-line"></div>
+      </div>
+      <div class="phase-card" id="p2">
+        <div class="card-head" onclick="toggle('p2')">
+          <div class="head-text">
+            <div class="card-title">Agentic AI Concepts</div>
+            <div class="card-sub">Agent patterns, memory, RAG, multi-agent, MCP protocol</div>
+          </div>
+          <div class="tags">
+            <span class="tag t-time">6–8 weeks</span>
+            <span class="tag t-cert">🏅 GitHub Foundations</span>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="card-body">
+          <div class="body-divider"></div>
+          <div class="body-label">Topics to Complete</div>
+          <div class="topics" id="tp-p2">
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">What is an AI Agent</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">ReAct pattern — Reason + Act loop</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Plan-then-Act pattern</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Tool use design pattern</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">RAG — Retrieval Augmented Generation</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Memory types — short / long / external</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Multi-agent orchestration patterns</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">MCP &amp; A2A agentic protocols</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Context engineering</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Building trustworthy agents</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Pass GitHub Foundations exam</span></label>
+          </div>
+          <div class="body-label">Resources</div>
+          <div class="resources">
+            <a class="res" href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank">
+              <span class="res-icon">🤖</span>
+              <div class="res-body"><div class="res-name">AI Agents for Beginners — Microsoft</div><div class="res-desc">15 lessons — focus on 3,4,7,8,11,12,13,6,18</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://modelcontextprotocol.io/" target="_blank">
+              <span class="res-icon">🔌</span>
+              <div class="res-body"><div class="res-name">Model Context Protocol — Official Spec</div><div class="res-desc">Critical for GH-600 Domain 2</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://github.com/microsoft/semantic-kernel" target="_blank">
+              <span class="res-icon">🔧</span>
+              <div class="res-body"><div class="res-name">Semantic Kernel — Microsoft</div><div class="res-desc">Production-ready agent orchestration framework</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://github.com/microsoft/autogen" target="_blank">
+              <span class="res-icon">⚙️</span>
+              <div class="res-body"><div class="res-name">AutoGen — Microsoft</div><div class="res-desc">Multi-agent conversation framework</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://examregistration.github.com/certification/GHF" target="_blank">
+              <span class="res-icon">🏅</span>
+              <div class="res-body"><div class="res-name">Schedule GitHub Foundations Exam</div><div class="res-desc">Entry-level GitHub credential</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PHASE 3 ── -->
+    <div class="phase-row">
+      <div class="phase-spine">
+        <div class="phase-dot d3" id="dot-p3" onclick="toggle('p3')">3</div>
+        <div class="spine-line"></div>
+      </div>
+      <div class="phase-card" id="p3">
+        <div class="card-head" onclick="toggle('p3')">
+          <div class="head-text">
+            <div class="card-title">GitHub Ecosystem Mastery</div>
+            <div class="card-sub">Copilot, Actions, MCP servers, custom agents on GitHub</div>
+          </div>
+          <div class="tags">
+            <span class="tag t-time">4–6 weeks</span>
+            <span class="tag t-cert">🏅 GitHub Actions</span>
+            <span class="tag t-cert">🏅 GitHub Copilot</span>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="card-body">
+          <div class="body-divider"></div>
+          <div class="body-label">Topics to Complete</div>
+          <div class="topics" id="tp-p3">
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">GitHub Copilot daily usage</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">GitHub Actions — workflows, jobs, steps</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Custom instructions (.github/copilot-instructions.md)</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Copilot SDK — build custom agents</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Configure MCP servers on GitHub</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">GitHub remote MCP server setup</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">MCP allow lists &amp; registries</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Branch protection rules</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">GitHub Environments with approval gates</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">GitHub Advanced Security basics</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Pass GitHub Actions cert</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Pass GitHub Copilot cert</span></label>
+          </div>
+          <div class="body-label">Resources</div>
+          <div class="resources">
+            <a class="res" href="https://docs.github.com/en/copilot" target="_blank">
+              <span class="res-icon">💡</span>
+              <div class="res-body"><div class="res-name">GitHub Copilot Docs</div><div class="res-desc">Agents, MCP, custom instructions — all here</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://docs.github.com/en/actions" target="_blank">
+              <span class="res-icon">⚡</span>
+              <div class="res-body"><div class="res-name">GitHub Actions Docs</div><div class="res-desc">Complete CI/CD workflow reference</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://docs.github.com/en/copilot/how-tos/copilot-sdk/use-copilot-sdk/custom-agents" target="_blank">
+              <span class="res-icon">🤖</span>
+              <div class="res-body"><div class="res-name">Copilot SDK: Custom Agents</div><div class="res-desc">Build and deploy custom agents on GitHub</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/" target="_blank">
+              <span class="res-icon">🎓</span>
+              <div class="res-body"><div class="res-name">Foundations of Agentic AI in GitHub</div><div class="res-desc">Official Microsoft Learn module — GH-600 prep</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://learn.microsoft.com/en-us/training/modules/agent-tooling-mcp-execution-environments/" target="_blank">
+              <span class="res-icon">🔌</span>
+              <div class="res-body"><div class="res-name">Tooling, MCP &amp; Agent Execution Environments</div><div class="res-desc">Official Microsoft Learn module — GH-600 prep</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://examregistration.github.com/certification/GHAF" target="_blank">
+              <span class="res-icon">🏅</span>
+              <div class="res-body"><div class="res-name">Schedule GitHub Actions Exam</div><div class="res-desc">GitHub Actions certified credential</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://examregistration.github.com/certification/GHCP" target="_blank">
+              <span class="res-icon">🏅</span>
+              <div class="res-body"><div class="res-name">Schedule GitHub Copilot Exam</div><div class="res-desc">GitHub Copilot certified credential</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PHASE 4 ── -->
+    <div class="phase-row">
+      <div class="phase-spine">
+        <div class="phase-dot d4" id="dot-p4" onclick="toggle('p4')">4</div>
+        <div class="spine-line"></div>
+      </div>
+      <div class="phase-card" id="p4">
+        <div class="card-head" onclick="toggle('p4')">
+          <div class="head-text">
+            <div class="card-title">Production Agentic AI — GH-600 Prep</div>
+            <div class="card-sub">Evaluation, guardrails, multi-agent orchestration in production</div>
+          </div>
+          <div class="tags">
+            <span class="tag t-time">6–8 weeks</span>
+            <span class="tag t-goal">🎯 GH-600 — TARGET CERT</span>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="card-body">
+          <div class="body-divider"></div>
+          <div class="body-label">Topics to Complete</div>
+          <div class="topics" id="tp-p4">
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Agent architecture inside SDLC workflows</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Anti-patterns — scope creep, no success criteria</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Plan validation before agent execution</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Multi-agent orchestration patterns</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Agent conflict detection &amp; resolution</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Evaluation signals — qualitative &amp; quantitative</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Error analysis — reasoning, tool, context failures</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Agent tuning — instructions, memory, tools</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Guardrails implementation</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Human-in-the-loop workflows</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Observability — logs, traces, artifacts</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Least-privilege for agent permissions</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Multi-agent failure recovery &amp; rollback</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Autonomy levels by risk classification</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">GH-600 exam sandbox — daily practice</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Schedule &amp; pass GH-600 exam 🎉</span></label>
+          </div>
+          <div class="body-label">Resources</div>
+          <div class="resources">
+            <a class="res" href="https://learn.microsoft.com/credentials/certifications/resources/study-guides/gh-600" target="_blank">
+              <span class="res-icon">📋</span>
+              <div class="res-body"><div class="res-name">GH-600 Official Study Guide</div><div class="res-desc">Complete exam objectives — read this first</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://ghcertdemo.starttest.com/" target="_blank">
+              <span class="res-icon">🖥️</span>
+              <div class="res-body"><div class="res-name">GH-600 Exam Sandbox</div><div class="res-desc">Practice with real exam UI before test day</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://docs.github.com/en/copilot/tutorials/cloud-agent/build-guardrails" target="_blank">
+              <span class="res-icon">🛡️</span>
+              <div class="res-body"><div class="res-name">Cloud Agent Guardrails</div><div class="res-desc">GitHub Docs — safety &amp; compliance controls</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/" target="_blank">
+              <span class="res-icon">🏗️</span>
+              <div class="res-body"><div class="res-name">Designing Agent Architecture &amp; SDLC Integration</div><div class="res-desc">Official Microsoft Learn module — GH-600</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://docs.github.com/en/copilot/concepts/agents/copilot-memory" target="_blank">
+              <span class="res-icon">🧠</span>
+              <div class="res-body"><div class="res-name">Copilot Memory Concepts</div><div class="res-desc">GitHub Docs — memory and state management</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://docs.github.com/en/copilot/tutorials/customization-library/custom-agents/implementation-planner" target="_blank">
+              <span class="res-icon">📊</span>
+              <div class="res-body"><div class="res-name">Evaluation &amp; Tuning — Implementation Planner</div><div class="res-desc">GitHub tutorial on evaluating agent outputs</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/" target="_blank">
+              <span class="res-icon">🚀</span>
+              <div class="res-body"><div class="res-name">Schedule GH-600 Exam (Pearson VUE)</div><div class="res-desc">GitHub Certified: Agentic AI Developer</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PHASE 5 ── -->
+    <div class="phase-row">
+      <div class="phase-spine">
+        <div class="phase-dot d5" id="dot-p5" onclick="toggle('p5')">★</div>
+      </div>
+      <div class="phase-card" id="p5">
+        <div class="card-head" onclick="toggle('p5')">
+          <div class="head-text">
+            <div class="card-title">Advanced Track &amp; Specialization</div>
+            <div class="card-sub">Azure AI Engineer, custom MCP servers, open source contributions</div>
+          </div>
+          <div class="tags">
+            <span class="tag t-time">Ongoing</span>
+            <span class="tag t-cert">🏅 AI-102</span>
+          </div>
+          <div class="chevron">▾</div>
+        </div>
+        <div class="card-body">
+          <div class="body-divider"></div>
+          <div class="body-label">Topics to Complete</div>
+          <div class="topics" id="tp-p5">
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Azure AI Search — vector &amp; semantic search</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Azure AI Speech &amp; Vision services</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Build your own MCP servers</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Publish a custom Copilot agent</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Contribute to Semantic Kernel or AutoGen</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">Pass AI-102: Azure AI Engineer Associate</span></label>
+            <label class="topic"><input type="checkbox"><div class="tick">✓</div><span class="tlabel">AZ-204: Azure Developer Associate (optional)</span></label>
+          </div>
+          <div class="body-label">Resources</div>
+          <div class="resources">
+            <a class="res" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/" target="_blank">
+              <span class="res-icon">🏆</span>
+              <div class="res-body"><div class="res-name">AI-102: Azure AI Engineer Associate</div><div class="res-desc">Next-level Microsoft AI certification after GH-600</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://learn.microsoft.com/en-us/azure/ai-foundry/" target="_blank">
+              <span class="res-icon">🏭</span>
+              <div class="res-body"><div class="res-name">Azure AI Foundry</div><div class="res-desc">Build and deploy production AI applications</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+            <a class="res" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-developer/" target="_blank">
+              <span class="res-icon">☁️</span>
+              <div class="res-body"><div class="res-name">AZ-204: Azure Developer Associate</div><div class="res-desc">Cloud development credential — optional but valuable</div></div>
+              <span class="res-arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /timeline -->
+
+  <!-- ── CERTIFICATES ── -->
+  <div class="certs wrap">
+    <h2 class="section-title">Certification <em>Stack</em></h2>
+    <div class="cert-grid">
+
+      <a class="cert-card" href="https://examregistration.github.com/certification/GHF" target="_blank">
+        <div class="cert-icon" style="background:rgba(16,185,129,.12)">🐙</div>
+        <div class="cert-info">
+          <div class="cert-name">GitHub Foundations</div>
+          <div class="cert-by">GitHub · Pearson VUE</div>
+          <div class="cert-why">Entry-level GitHub credential. Validates your GitHub platform knowledge — the first step on the GitHub cert path.</div>
+          <div class="cert-lvl lvl-b">Beginner</div>
+        </div>
+      </a>
+
+      <a class="cert-card" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/" target="_blank">
+        <div class="cert-icon" style="background:rgba(0,120,212,.12)">🔷</div>
+        <div class="cert-info">
+          <div class="cert-name">AI-900: Azure AI Fundamentals</div>
+          <div class="cert-by">Microsoft · Pearson VUE</div>
+          <div class="cert-why">Validates core AI/ML concepts. Widely recognized by employers exploring AI transformation. Good confidence booster.</div>
+          <div class="cert-lvl lvl-b">Beginner</div>
+        </div>
+      </a>
+
+      <a class="cert-card" href="https://examregistration.github.com/certification/GHAF" target="_blank">
+        <div class="cert-icon" style="background:rgba(0,212,255,.12)">⚡</div>
+        <div class="cert-info">
+          <div class="cert-name">GitHub Actions</div>
+          <div class="cert-by">GitHub · Pearson VUE</div>
+          <div class="cert-why">CI/CD automation certification. Agents run inside GitHub Actions — this is directly tested in GH-600.</div>
+          <div class="cert-lvl lvl-m">Intermediate</div>
+        </div>
+      </a>
+
+      <a class="cert-card" href="https://examregistration.github.com/certification/GHCP" target="_blank">
+        <div class="cert-icon" style="background:rgba(139,92,246,.12)">🤖</div>
+        <div class="cert-info">
+          <div class="cert-name">GitHub Copilot</div>
+          <div class="cert-by">GitHub · Pearson VUE</div>
+          <div class="cert-why">Validates deep Copilot expertise. Core tool for Agentic AI on GitHub — essential background for GH-600.</div>
+          <div class="cert-lvl lvl-m">Intermediate</div>
+        </div>
+      </a>
+
+      <a class="cert-card goal" href="https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/" target="_blank">
+        <div class="cert-icon" style="background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(0,212,255,.2))">🚀</div>
+        <div class="cert-info">
+          <div class="cert-name">GH-600: GitHub Certified Agentic AI Developer</div>
+          <div class="cert-by">GitHub · Pearson VUE (Beta)</div>
+          <div class="cert-why">The primary goal of this roadmap. Proves mastery of deploying, operating, and governing AI agents in production SDLC workflows using GitHub.</div>
+          <div class="cert-lvl lvl-m">Intermediate</div>
+        </div>
+      </a>
+
+      <a class="cert-card" href="https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/" target="_blank">
+        <div class="cert-icon" style="background:rgba(245,158,11,.12)">🏆</div>
+        <div class="cert-info">
+          <div class="cert-name">AI-102: Azure AI Engineer Associate</div>
+          <div class="cert-by">Microsoft · Pearson VUE</div>
+          <div class="cert-why">Advanced Azure AI credential. Covers building AI apps with Azure OpenAI, Search, Speech, Vision — high salary market value.</div>
+          <div class="cert-lvl lvl-a">Advanced</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ── QUICK LINKS ── -->
+  <div class="ql wrap">
+    <h2 class="section-title">Essential <em>Resources</em></h2>
+    <div class="ql-grid">
+      <a class="ql-link" href="https://learn.microsoft.com/" target="_blank">🎓 Microsoft Learn</a>
+      <a class="ql-link" href="https://skills.github.com/" target="_blank">🐙 GitHub Skills</a>
+      <a class="ql-link" href="https://github.com/microsoft/ai-agents-for-beginners" target="_blank">🤖 AI Agents for Beginners</a>
+      <a class="ql-link" href="https://modelcontextprotocol.io/" target="_blank">🔌 MCP Protocol Docs</a>
+      <a class="ql-link" href="https://docs.github.com/en/copilot" target="_blank">💡 GitHub Copilot Docs</a>
+      <a class="ql-link" href="https://docs.github.com/en/actions" target="_blank">⚡ GitHub Actions Docs</a>
+      <a class="ql-link" href="https://github.com/microsoft/semantic-kernel" target="_blank">🔧 Semantic Kernel</a>
+      <a class="ql-link" href="https://github.com/microsoft/autogen" target="_blank">⚙️ Microsoft AutoGen</a>
+      <a class="ql-link" href="https://learn.microsoft.com/en-us/azure/ai-foundry/" target="_blank">🏭 Azure AI Foundry</a>
+      <a class="ql-link" href="https://ghcertdemo.starttest.com/" target="_blank">🖥️ GH-600 Exam Sandbox</a>
+      <a class="ql-link" href="https://github.blog/" target="_blank">📰 GitHub Blog</a>
+      <a class="ql-link" href="https://github.com/orgs/community/discussions" target="_blank">💬 GitHub Community</a>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<footer>
+  Built for your journey to <strong>GitHub Certified: Agentic AI Developer (GH-600)</strong> · 2025–2026
+</footer>
+
+<script>
+  // ── TOGGLE PHASE ──
+  function toggle(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  // ── CHECKBOX LOGIC ──
+  let allTopics = [];
+
+  document.querySelectorAll('.topic').forEach((item, i) => {
+    allTopics.push(item);
+    const cb = item.querySelector('input');
+    const key = 'aai_topic_' + i;
+
+    if (localStorage.getItem(key) === '1') {
+      cb.checked = true;
+      item.classList.add('checked');
+    }
+
+    item.addEventListener('click', (e) => {
+      cb.checked = !cb.checked;
+      item.classList.toggle('checked', cb.checked);
+      localStorage.setItem(key, cb.checked ? '1' : '0');
+      recalc();
+    });
+  });
+
+  // ── PROGRESS ──
+  function recalc() {
+    const total   = allTopics.length;
+    const done    = allTopics.filter(t => t.classList.contains('checked')).length;
+    const pct     = total ? Math.round(done / total * 100) : 0;
+
+    document.getElementById('pct').textContent  = pct + '%';
+    document.getElementById('fill').style.width = pct + '%';
+
+    // phase completion dots
+    ['p0','p1','p2','p3','p4','p5'].forEach(pid => {
+      const section = document.getElementById('tp-' + pid);
+      if (!section) return;
+      const items   = section.querySelectorAll('.topic');
+      const checked = section.querySelectorAll('.topic.checked');
+      const dot     = document.getElementById('dot-' + pid);
+      if (!dot) return;
+
+      const isStarPhase = pid === 'p5';
+      if (items.length > 0 && items.length === checked.length) {
+        dot.classList.add('done');
+        dot.textContent = '✓';
+      } else {
+        dot.classList.remove('done');
+        dot.textContent = isStarPhase ? '★' : pid.replace('p','');
+      }
+    });
+  }
+
+  recalc();
+</script>
+</body>
+</html>
